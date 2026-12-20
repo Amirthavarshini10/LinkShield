@@ -1,0 +1,319 @@
+{
+    "dataset_samples": 360,
+    "training_samples": 288,
+    "testing_samples": 72,
+    "random_seed": 42,
+    "split_method": "Greedy balanced multi-label split",
+    "singleton_categories_kept_in_training": [
+        "Cryptocurrency Scams",
+        "Recovery Scams"
+    ],
+    "metrics": {
+        "subset_accuracy": 0.3472,
+        "micro_precision": 0.9231,
+        "micro_recall": 0.7536,
+        "micro_f1": 0.8298,
+        "macro_f1_evaluable_categories": 0.6388,
+        "categories_with_positive_test_support": 25,
+        "threshold": 0.5
+    },
+    "category_report": {
+        "Phishing": {
+            "test_positive_samples": 2,
+            "predicted_positive_samples": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Credential Theft": {
+            "test_positive_samples": 34,
+            "predicted_positive_samples": 34,
+            "true_positive": 31,
+            "false_positive": 3,
+            "false_negative": 3,
+            "precision": 0.9118,
+            "recall": 0.9118,
+            "f1_score": 0.9118,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Banking Fraud": {
+            "test_positive_samples": 19,
+            "predicted_positive_samples": 17,
+            "true_positive": 14,
+            "false_positive": 3,
+            "false_negative": 5,
+            "precision": 0.8235,
+            "recall": 0.7368,
+            "f1_score": 0.7778,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "UPI & Payment Fraud": {
+            "test_positive_samples": 5,
+            "predicted_positive_samples": 5,
+            "true_positive": 3,
+            "false_positive": 2,
+            "false_negative": 2,
+            "precision": 0.6,
+            "recall": 0.6,
+            "f1_score": 0.6,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Lottery & Prize Scams": {
+            "test_positive_samples": 10,
+            "predicted_positive_samples": 9,
+            "true_positive": 8,
+            "false_positive": 1,
+            "false_negative": 2,
+            "precision": 0.8889,
+            "recall": 0.8,
+            "f1_score": 0.8421,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Advance Fee Scams": {
+            "test_positive_samples": 28,
+            "predicted_positive_samples": 26,
+            "true_positive": 26,
+            "false_positive": 0,
+            "false_negative": 2,
+            "precision": 1.0,
+            "recall": 0.9286,
+            "f1_score": 0.963,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Fake Job Scams": {
+            "test_positive_samples": 12,
+            "predicted_positive_samples": 9,
+            "true_positive": 9,
+            "false_positive": 0,
+            "false_negative": 3,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1_score": 0.8571,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Scholarship Scams": {
+            "test_positive_samples": 2,
+            "predicted_positive_samples": 2,
+            "true_positive": 2,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Loan Scams": {
+            "test_positive_samples": 2,
+            "predicted_positive_samples": 2,
+            "true_positive": 2,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Investment Scams": {
+            "test_positive_samples": 3,
+            "predicted_positive_samples": 3,
+            "true_positive": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Fake Shopping Scams": {
+            "test_positive_samples": 2,
+            "predicted_positive_samples": 1,
+            "true_positive": 1,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1_score": 0.6667,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Refund & Tax Scams": {
+            "test_positive_samples": 8,
+            "predicted_positive_samples": 5,
+            "true_positive": 5,
+            "false_positive": 0,
+            "false_negative": 3,
+            "precision": 1.0,
+            "recall": 0.625,
+            "f1_score": 0.7692,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Gift & Giveaway Scams": {
+            "test_positive_samples": 8,
+            "predicted_positive_samples": 8,
+            "true_positive": 7,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": 0.875,
+            "recall": 0.875,
+            "f1_score": 0.875,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Delivery Scams": {
+            "test_positive_samples": 9,
+            "predicted_positive_samples": 5,
+            "true_positive": 5,
+            "false_positive": 0,
+            "false_negative": 4,
+            "precision": 1.0,
+            "recall": 0.5556,
+            "f1_score": 0.7143,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "SIM & Telecom Scams": {
+            "test_positive_samples": 5,
+            "predicted_positive_samples": 4,
+            "true_positive": 4,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1_score": 0.8889,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Government Impersonation": {
+            "test_positive_samples": 3,
+            "predicted_positive_samples": 2,
+            "true_positive": 2,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": 1.0,
+            "recall": 0.6667,
+            "f1_score": 0.8,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Threat & Urgency Scams": {
+            "test_positive_samples": 24,
+            "predicted_positive_samples": 13,
+            "true_positive": 12,
+            "false_positive": 1,
+            "false_negative": 12,
+            "precision": 0.9231,
+            "recall": 0.5,
+            "f1_score": 0.6486,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Identity Theft": {
+            "test_positive_samples": 11,
+            "predicted_positive_samples": 8,
+            "true_positive": 8,
+            "false_positive": 0,
+            "false_negative": 3,
+            "precision": 1.0,
+            "recall": 0.7273,
+            "f1_score": 0.8421,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Wallet & Transaction Fraud": {
+            "test_positive_samples": 3,
+            "predicted_positive_samples": 4,
+            "true_positive": 3,
+            "false_positive": 1,
+            "false_negative": 0,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1_score": 0.8571,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Malicious Links & QR Threats": {
+            "test_positive_samples": 11,
+            "predicted_positive_samples": 12,
+            "true_positive": 11,
+            "false_positive": 1,
+            "false_negative": 0,
+            "precision": 0.9167,
+            "recall": 1.0,
+            "f1_score": 0.9565,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Cryptocurrency Scams": {
+            "test_positive_samples": 0,
+            "predicted_positive_samples": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "evaluation_note": "No positive test examples; performance cannot be assessed."
+        },
+        "Utility Impersonation": {
+            "test_positive_samples": 2,
+            "predicted_positive_samples": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Law Enforcement Impersonation": {
+            "test_positive_samples": 1,
+            "predicted_positive_samples": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Education Admission Scams": {
+            "test_positive_samples": 1,
+            "predicted_positive_samples": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Recovery Scams": {
+            "test_positive_samples": 0,
+            "predicted_positive_samples": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "evaluation_note": "No positive test examples; performance cannot be assessed."
+        },
+        "Remote Access & Screen Sharing Fraud": {
+            "test_positive_samples": 1,
+            "predicted_positive_samples": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        },
+        "Credit Card Reward Fraud": {
+            "test_positive_samples": 1,
+            "predicted_positive_samples": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "evaluation_note": "Evaluated on held-out positive examples."
+        }
+    }
+}

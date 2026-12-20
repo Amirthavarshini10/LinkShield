@@ -1,0 +1,1788 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("linkshield-theme") || "system";
+            const systemPrefersDark = window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches;
+            const activeTheme = savedTheme === "system"
+                ? (systemPrefersDark ? "dark" : "light")
+                : savedTheme;
+
+            document.documentElement.setAttribute("data-theme", activeTheme);
+        })();
+    </script>
+
+    <title>LinkShield | Security Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        .analytics-section {
+            margin-top: 20px;
+        }
+
+        /* Five overview cards: total scans plus four classifications. */
+        .stats-grid {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+
+        @media (max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 460px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .analytics-section .panel {
+            min-width: 0;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .analytics-panel {
+            padding: 22px;
+        }
+
+        .analytics-panel.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .analytics-panel .chart-wrap {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            margin-top: 18px;
+        }
+
+        .analytics-panel.full-width .chart-wrap {
+            height: 300px;
+        }
+
+        .analytics-note {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .analytics-empty {
+            display: none;
+            color: #94a3b8;
+            font-size: 13px;
+            text-align: center;
+            padding: 28px 8px;
+        }
+
+        /* MACHINE LEARNING ANALYTICS */
+
+        .ml-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .ml-stat-card {
+            background: #17213a;
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 14px;
+            padding: 20px;
+            min-width: 0;
+        }
+
+        .ml-stat-card span {
+            color: #aab7d0;
+            font-size: 13px;
+        }
+
+        .ml-stat-card h2 {
+            color: #ffffff;
+            font-size: 30px;
+            margin: 12px 0 6px;
+        }
+
+        .ml-stat-card p {
+            color: #94a3b8;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .ml-stat-card.scam {
+            border-left: 3px solid #f87171;
+        }
+
+        .ml-stat-card.legitimate {
+            border-left: 3px solid #36cfa5;
+        }
+
+        .ml-stat-card.processed {
+            border-left: 3px solid #8b7cff;
+        }
+
+        .ml-stat-card.unavailable {
+            border-left: 3px solid #fbbf24;
+        }
+
+        .ml-analytics-note {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        /* RULE-BASED VS ML COMPARISON */
+
+        .comparison-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .comparison-total {
+            background: #17213a;
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 14px;
+            padding: 18px 22px;
+            min-width: 180px;
+        }
+
+        .comparison-total span {
+            display: block;
+            color: #aab7d0;
+            font-size: 13px;
+        }
+
+        .comparison-total strong {
+            display: block;
+            color: #ffffff;
+            font-size: 30px;
+            margin-top: 8px;
+        }
+
+        .comparison-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 18px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 420px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.13);
+        }
+
+        .comparison-table th {
+            color: #aab7d0;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .comparison-table td {
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+
+        .comparison-table td:first-child {
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table .comparison-value {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .comparison-table .scam-value {
+            color: #f87171;
+        }
+
+        .comparison-table .legitimate-value {
+            color: #36cfa5;
+        }
+
+        .comparison-table .medium-value {
+            color: #fbbf24;
+        }
+
+        .comparison-status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(139, 124, 255, 0.14);
+            color: #b7aaff;
+        }
+
+        @media (max-width: 900px) {
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analytics-panel.full-width {
+                grid-column: auto;
+            }
+
+            .ml-stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .analytics-panel {
+                padding: 16px;
+            }
+
+            .analytics-panel .chart-wrap {
+                height: 240px;
+            }
+
+            .ml-stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-total {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">L</div>
+
+            <div>
+                <h2>LinkShield</h2>
+                <span>SECURITY PLATFORM</span>
+            </div>
+
+        </div>
+
+        <div class="nav-section">
+
+            <p class="nav-heading">GENERAL</p>
+
+            <a href="/" class="nav-link">
+                &#8962; <span>Home</span>
+            </a>
+
+            <a href="/dashboard" class="nav-link active">
+                &#9672; <span>Dashboard</span>
+            </a>
+
+            <a href="/" class="nav-link">
+                &#10010; <span>New Scan</span>
+            </a>
+
+            <a href="/history" class="nav-link">
+                &#9719; <span>Scan History</span>
+            </a>
+
+        </div>
+
+        <div class="nav-section">
+
+            <p class="nav-heading">DETECTION TOOLS</p>
+
+            <a href="/" class="nav-link">
+                &#9678; <span>URL Scanner</span>
+            </a>
+
+            <a href="/" class="nav-link">
+                &#9993; <span>Message Scanner</span>
+            </a>
+
+            <a href="/" class="nav-link">
+                &#9635; <span>Job Scam Detector</span>
+            </a>
+
+            <a href="/" class="nav-link">
+                &#9671; <span>Shopping Scam Detector</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="security-card">
+
+                <div class="security-icon">&#10022;</div>
+
+                <h4>Stay Protected</h4>
+
+                <p>
+                    Think before you click.
+                    Let LinkShield check suspicious content.
+                </p>
+
+            </div>
+
+            <p class="sidebar-version">LINKSHIELD v1.0</p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                Workspace <span>/</span> Dashboard
+            </div>
+
+            <div class="topbar-right">
+
+                <button type="button"
+                        class="theme-toggle"
+                        id="themeToggle"
+                        aria-label="Toggle colour theme">
+                    <span id="themeIcon" aria-hidden="true">☀</span>
+                    <span id="themeText">Light Mode</span>
+                </button>
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    System Active
+                </div>
+
+                <div class="profile-avatar">LS</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                <div class="flash-container">
+
+                    {% for category, message in messages %}
+
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+
+            <div>
+
+                <p class="eyebrow">SECURITY OVERVIEW</p>
+
+                <h1>Dashboard Overview</h1>
+
+                <p class="page-description">
+                    Monitor threats, analyze suspicious content
+                    and track your security activity.
+                </p>
+
+            </div>
+
+            <a href="/" class="primary-btn">+ New Scan</a>
+
+        </section>
+
+        <!-- MAIN STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card purple-card">
+                <div class="stat-top">
+                    <span>Total Scans</span>
+                    <div class="stat-icon">&#10010;</div>
+                </div>
+                <h2>{{ total_scans }}</h2>
+                <p>All recorded security scans</p>
+            </div>
+
+            <div class="stat-card red-card">
+                <div class="stat-top">
+                    <span>High Risk</span>
+                    <div class="stat-icon">&#9888;</div>
+                </div>
+                <h2>{{ high_count }}</h2>
+                <p>Potentially dangerous content</p>
+            </div>
+
+            <div class="stat-card orange-card">
+                <div class="stat-top">
+                    <span>Medium Risk</span>
+                    <div class="stat-icon">&#9672;</div>
+                </div>
+                <h2>{{ medium_count }}</h2>
+                <p>Content requiring attention</p>
+            </div>
+
+            <div class="stat-card green-card">
+                <div class="stat-top">
+                    <span>Low Risk</span>
+                    <div class="stat-icon">&#10003;</div>
+                </div>
+                <h2>{{ low_count }}</h2>
+                <p>Content with lower detected risk</p>
+            </div>
+
+            <div class="stat-card orange-card">
+                <div class="stat-top">
+                    <span>Unverified Content</span>
+                    <div class="stat-icon">&#9888;</div>
+                </div>
+                <h2>{{ unverified_count }}</h2>
+                <p>Content not verified as safe</p>
+            </div>
+
+        </section>
+
+
+        <!-- THREAT DISTRIBUTION AND RISK SUMMARY -->
+        <section class="dashboard-grid">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Threat Distribution</h3>
+                        <p class="panel-subtitle">
+                            Overview of detected risk levels
+                        </p>
+                    </div>
+                    <span class="mini-tag">ALL SCANS</span>
+                </div>
+
+                <div class="distribution-content">
+
+                    <div class="distribution-row">
+                        <div class="distribution-label">
+                            <span>
+                                <i class="legend-dot high-dot"></i>
+                                High Risk
+                            </span>
+                            <strong>{{ high_count }}</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill high-fill"
+                                 style="width: {{ high_percent }}%">
+                            </div>
+                        </div>
+                        <small>{{ "%.1f"|format(high_percent) }}%</small>
+                    </div>
+
+                    <div class="distribution-row">
+                        <div class="distribution-label">
+                            <span>
+                                <i class="legend-dot medium-dot"></i>
+                                Medium Risk
+                            </span>
+                            <strong>{{ medium_count }}</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill medium-fill"
+                                 style="width: {{ medium_percent }}%">
+                            </div>
+                        </div>
+                        <small>{{ "%.1f"|format(medium_percent) }}%</small>
+                    </div>
+
+                    <div class="distribution-row">
+                        <div class="distribution-label">
+                            <span>
+                                <i class="legend-dot low-dot"></i>
+                                Low Risk
+                            </span>
+                            <strong>{{ low_count }}</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill low-fill"
+                                 style="width: {{ low_percent }}%">
+                            </div>
+                        </div>
+                        <small>{{ "%.1f"|format(low_percent) }}%</small>
+                    </div>
+
+                    <div class="distribution-row">
+                        <div class="distribution-label">
+                            <span>
+                                <i class="legend-dot medium-dot"></i>
+                                Unverified Content
+                            </span>
+                            <strong>{{ unverified_count }}</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill medium-fill"
+                                 style="width: {{ unverified_percent }}%">
+                            </div>
+                        </div>
+                        <small>{{ "%.1f"|format(unverified_percent) }}%</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Risk Summary</h3>
+                        <p class="panel-subtitle">
+                            Current scan statistics
+                        </p>
+                    </div>
+                    <span class="mini-tag">LIVE DATA</span>
+                </div>
+
+                <div class="risk-summary">
+
+                    <div class="summary-number">
+                        <h2>{{ total_scans }}</h2>
+                        <p>Total security scans</p>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-item">
+                        <span class="summary-indicator high-dot"></span>
+                        <span>High risk detected</span>
+                        <strong>{{ high_count }}</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span class="summary-indicator medium-dot"></span>
+                        <span>Medium risk detected</span>
+                        <strong>{{ medium_count }}</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span class="summary-indicator low-dot"></span>
+                        <span>Low risk detected</span>
+                        <strong>{{ low_count }}</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span class="summary-indicator medium-dot"></span>
+                        <span>Unverified content</span>
+                        <strong>{{ unverified_count }}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADVANCED ANALYTICS -->
+        <section class="analytics-section">
+
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">SCAN INSIGHTS</p>
+                    <h2>Security Analytics</h2>
+                    <p class="panel-subtitle">
+                        Understand scan activity and detection categories over time.
+                    </p>
+                </div>
+                <span class="mini-tag">DATABASE ANALYTICS</span>
+            </div>
+
+            <div class="analytics-grid">
+
+                <div class="panel analytics-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Weekly Scan Trend</h3>
+                            <p class="panel-subtitle">
+                                Daily scans over the last 7 days
+                            </p>
+                        </div>
+                        <span class="mini-tag">7 DAYS</span>
+                    </div>
+
+                    <div class="chart-wrap">
+                        <canvas id="weeklyScanChart"
+                                aria-label="Weekly scan trend chart">
+                        </canvas>
+                    </div>
+
+                    <p class="analytics-empty" id="weeklyEmpty">
+                        No scan activity in this period.
+                    </p>
+
+                </div>
+
+
+                <div class="panel analytics-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Monthly Scan Trend</h3>
+                            <p class="panel-subtitle">
+                                Scan activity over the last 6 months
+                            </p>
+                        </div>
+                        <span class="mini-tag">6 MONTHS</span>
+                    </div>
+
+                    <div class="chart-wrap">
+                        <canvas id="monthlyScanChart"
+                                aria-label="Monthly scan trend chart">
+                        </canvas>
+                    </div>
+
+                    <p class="analytics-empty" id="monthlyEmpty">
+                        No scan activity in this period.
+                    </p>
+
+                </div>
+
+
+                <div class="panel analytics-panel full-width">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Scan Category Analytics</h3>
+                            <p class="panel-subtitle">
+                                Distribution of scans across detection modules
+                            </p>
+                        </div>
+                        <span class="mini-tag">ALL SCANS</span>
+                    </div>
+
+                    <div class="chart-wrap">
+                        <canvas id="categoryScanChart"
+                                aria-label="Scan category distribution chart">
+                        </canvas>
+                    </div>
+
+                    <p class="analytics-empty" id="categoryEmpty">
+                        No scan categories are available yet.
+                    </p>
+
+                    <p class="analytics-note">
+                        Category totals represent scans submitted to each module;
+                        they do not represent confirmed scam cases.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MACHINE LEARNING ANALYTICS -->
+        <section class="analytics-section">
+
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">INTELLIGENT DETECTION</p>
+                    <h2>Machine Learning Analytics</h2>
+                    <p class="panel-subtitle">
+                        Insights from the experimental message classification model.
+                    </p>
+                </div>
+                <span class="mini-tag">
+                    TF-IDF + LOGISTIC REGRESSION
+                </span>
+            </div>
+
+
+            <div class="ml-stats-grid">
+
+                <div class="ml-stat-card processed">
+                    <span>Total Message Scans</span>
+                    <h2>{{ ml_statistics.total_message_scans }}</h2>
+                    <p>Messages submitted for analysis</p>
+                </div>
+
+                <div class="ml-stat-card processed">
+                    <span>ML Processed</span>
+                    <h2>{{ ml_statistics.ml_processed }}</h2>
+                    <p>Records with an available ML result</p>
+                </div>
+
+                <div class="ml-stat-card scam">
+                    <span>Scam Predictions</span>
+                    <h2>{{ ml_statistics.scam_predictions }}</h2>
+                    <p>Messages classified as scam</p>
+                </div>
+
+                <div class="ml-stat-card legitimate">
+                    <span>Legitimate Predictions</span>
+                    <h2>{{ ml_statistics.legitimate_predictions }}</h2>
+                    <p>Messages classified as legitimate</p>
+                </div>
+
+            </div>
+
+
+            <div class="analytics-grid">
+
+                <div class="panel analytics-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>ML Prediction Distribution</h3>
+                            <p class="panel-subtitle">
+                                Breakdown of completed ML predictions
+                            </p>
+                        </div>
+                        <span class="mini-tag">MESSAGE SCANS</span>
+                    </div>
+
+                    <div class="chart-wrap">
+                        <canvas id="mlPredictionChart"
+                                aria-label="Machine learning prediction distribution">
+                        </canvas>
+                    </div>
+
+                    <p class="analytics-empty" id="mlPredictionEmpty">
+                        No completed ML predictions are available yet.
+                    </p>
+
+                    <p class="ml-analytics-note">
+                        Only records with an available ML result are included.
+                        Unprocessed records are not counted as legitimate predictions.
+                    </p>
+
+                </div>
+
+
+                <div class="panel analytics-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>ML Processing Status</h3>
+                            <p class="panel-subtitle">
+                                Message scan processing overview
+                            </p>
+                        </div>
+                        <span class="mini-tag">DATABASE STATUS</span>
+                    </div>
+
+                    <div class="chart-wrap">
+                        <canvas id="mlStatusChart"
+                                aria-label="ML processing status chart">
+                        </canvas>
+                    </div>
+
+                    <p class="analytics-empty" id="mlStatusEmpty">
+                        No message scans are available yet.
+                    </p>
+
+                    <p class="ml-analytics-note">
+                        Unavailable includes records without an available ML status.
+                        This does not mean those messages are legitimate.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RULE-BASED VS ML COMPARISON -->
+        <section class="analytics-section">
+
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">CLASSIFICATION INSIGHTS</p>
+                    <h2>Rule-Based vs ML Comparison</h2>
+                    <p class="panel-subtitle">
+                        Compare rule-based risk levels with available ML predictions
+                        for records that contain both results.
+                    </p>
+                </div>
+                <span class="mini-tag">MATCHED RECORDS</span>
+            </div>
+
+            <div class="panel analytics-panel">
+
+                <div class="comparison-summary">
+
+                    <div class="comparison-total">
+                        <span>Total Compared Records</span>
+                        <strong>
+                            {{ comparison_statistics.total_compared }}
+                        </strong>
+                    </div>
+
+                    <span class="comparison-status">
+                        RULE ENGINE + ML MODEL
+                    </span>
+
+                </div>
+
+                <div class="comparison-table-wrap">
+
+                    <table class="comparison-table">
+
+                        <thead>
+                            <tr>
+                                <th>Rule-Based Risk</th>
+                                <th>ML: Scam</th>
+                                <th>ML: Legitimate</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for risk in comparison_statistics.risk_levels %}
+
+                            <tr>
+
+                                <td>
+                                    {% if risk == 'High' %}
+                                        <span class="risk-badge badge-high">
+                                            High Risk
+                                        </span>
+                                    {% elif risk == 'Medium' %}
+                                        <span class="risk-badge badge-medium">
+                                            Medium Risk
+                                        </span>
+                                    {% else %}
+                                        <span class="risk-badge badge-low">
+                                            Low Risk
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td class="comparison-value scam-value">
+                                    {{ comparison_statistics.matrix[risk]['Scam'] }}
+                                </td>
+
+                                <td class="comparison-value legitimate-value">
+                                    {{ comparison_statistics.matrix[risk]['Legitimate'] }}
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="chart-wrap">
+                    <canvas id="comparisonChart"
+                            aria-label="Rule-based and machine learning classification comparison">
+                    </canvas>
+                </div>
+
+                <p class="analytics-empty" id="comparisonEmpty">
+                    No records currently contain both a rule-based risk level
+                    and an available ML prediction.
+                </p>
+
+                <p class="analytics-note">
+                    This panel compares classifications for records with both results.
+                    It is not an accuracy score: a rule-based risk level and an ML
+                    prediction are different classification outputs.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- MODULES AND QUICK ACTIONS -->
+        <section class="dashboard-grid bottom-grid">
+
+            <!-- DETECTION MODULES -->
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Detection Modules</h3>
+                        <p class="panel-subtitle">
+                            Available threat analysis modules
+                        </p>
+                    </div>
+                </div>
+
+                <div class="module-list">
+
+                    <div class="module-item">
+                        <div class="module-icon purple-icon">&#9678;</div>
+                        <div class="module-info">
+                            <strong>URL & Phishing Detection</strong>
+                            <span>Suspicious URL analysis</span>
+                        </div>
+                        <span class="module-status">Available</span>
+                    </div>
+
+                    <div class="module-item">
+                        <div class="module-icon cyan-icon">&#9635;</div>
+                        <div class="module-info">
+                            <strong>Fake Job Detection</strong>
+                            <span>Employment scam analysis</span>
+                        </div>
+                        <span class="module-status">Available</span>
+                    </div>
+
+                    <div class="module-item">
+                        <div class="module-icon pink-icon">&#9671;</div>
+                        <div class="module-info">
+                            <strong>Shopping Scam Detection</strong>
+                            <span>Online shopping scam analysis</span>
+                        </div>
+                        <span class="module-status">Available</span>
+                    </div>
+
+                    <div class="module-item">
+                        <div class="module-icon green-icon">&#9993;</div>
+                        <div class="module-info">
+                            <strong>Message Scam Detection</strong>
+                            <span>Suspicious message analysis</span>
+                        </div>
+                        <span class="module-status">Available</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p class="panel-subtitle">
+                            Start a security analysis
+                        </p>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+
+                    <a href="/" class="quick-action">
+                        <div class="quick-icon purple-icon">&#9678;</div>
+                        <div>
+                            <strong>Scan a URL</strong>
+                            <span>Check a suspicious website</span>
+                        </div>
+                        <span class="action-arrow">&#8594;</span>
+                    </a>
+
+                    <a href="/" class="quick-action">
+                        <div class="quick-icon cyan-icon">&#9993;</div>
+                        <div>
+                            <strong>Analyze a Message</strong>
+                            <span>Check suspicious text</span>
+                        </div>
+                        <span class="action-arrow">&#8594;</span>
+                    </a>
+
+                    <a href="/" class="quick-action">
+                        <div class="quick-icon pink-icon">&#9635;</div>
+                        <div>
+                            <strong>Check a Job Offer</strong>
+                            <span>Identify potential job scams</span>
+                        </div>
+                        <span class="action-arrow">&#8594;</span>
+                    </a>
+
+                    <a href="/" class="quick-action">
+                        <div class="quick-icon green-icon">&#9671;</div>
+                        <div>
+                            <strong>Check Shopping Content</strong>
+                            <span>Analyze suspicious offers</span>
+                        </div>
+                        <span class="action-arrow">&#8594;</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT SCAN ACTIVITY -->
+        <section class="panel recent-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Recent Scan Activity</h3>
+                    <p class="panel-subtitle">
+                        Latest five security scans recorded in LinkShield
+                    </p>
+                </div>
+
+                <a href="/history" class="mini-tag">
+                    VIEW ALL &#8594;
+                </a>
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>SCAN ID</th>
+                            <th>DOMAIN</th>
+                            <th>CONTENT / URL</th>
+                            <th>RISK SCORE</th>
+                            <th>RISK LEVEL</th>
+                            <th>DATE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for scan in recent_scans %}
+
+                        <tr>
+
+                            <td>
+                                <a href="{{ url_for('scan_details', scan_id=scan['id']) }}">
+                                    #{{ scan['id'] }}
+                                </a>
+                            </td>
+
+                            <td>
+                                {{ scan['domain'] or scan['scan_type'] }}
+                            </td>
+
+                            <td class="content-cell">
+                                {{ scan['input_value'] }}
+                            </td>
+
+                            <td>
+                                {{ scan['risk_score'] }}/100
+                            </td>
+
+                            <td>
+
+                                {% set risk = scan['risk_level']|lower %}
+
+                                {% if 'unverified' in risk %}
+
+                                    <span class="risk-badge badge-medium">
+                                        Unverified Content
+                                    </span>
+
+                                {% elif 'high' in risk %}
+
+                                    <span class="risk-badge badge-high">
+                                        High Risk
+                                    </span>
+
+                                {% elif 'medium' in risk %}
+
+                                    <span class="risk-badge badge-medium">
+                                        Medium Risk
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="risk-badge badge-low">
+                                        Low Risk
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ scan['scanned_at'] }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                No scan activity recorded yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <span>
+                &#169; 2026 LinkShield Security Platform
+            </span>
+
+            <span>
+                AI-Powered Digital Threat Detection
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // DATABASE ANALYTICS DATA
+
+    const weeklyLabels =
+        {{ daily_labels|default([], true)|tojson }};
+
+    const weeklyValues =
+        {{ daily_values|default([], true)|tojson }};
+
+    const monthlyLabels =
+        {{ monthly_labels|default([], true)|tojson }};
+
+    const monthlyValues =
+        {{ monthly_values|default([], true)|tojson }};
+
+    const rawCategories =
+        {{ category_statistics|default({}, true)|tojson }};
+
+
+    // MACHINE LEARNING ANALYTICS DATA
+
+    const mlStatistics =
+        {{ ml_statistics|default({}, true)|tojson }};
+
+    const mlScamCount =
+        Number(mlStatistics.scam_predictions || 0);
+
+    const mlLegitimateCount =
+        Number(mlStatistics.legitimate_predictions || 0);
+
+    const mlProcessedCount =
+        Number(mlStatistics.ml_processed || 0);
+
+    const mlUnavailableCount =
+        Number(mlStatistics.ml_unavailable || 0);
+
+
+    // RULE-BASED VS ML COMPARISON DATA
+
+    const comparisonStatistics =
+        {{ comparison_statistics|default({}, true)|tojson }};
+
+    const comparisonMatrix =
+        comparisonStatistics.matrix || {};
+
+    const comparisonTotal =
+        Number(comparisonStatistics.total_compared || 0);
+
+
+    // CATEGORY DISPLAY NAMES
+
+    const categoryNames = {
+        url: "URL Scanner",
+        phishing: "Phishing Detector",
+        job: "Job Scam Detector",
+        shopping: "Shopping Scam Detector",
+        message: "Message Scam Detector"
+    };
+
+    const categoryEntries = Object.entries(rawCategories);
+
+    const categoryLabels = categoryEntries.map(([key]) =>
+        categoryNames[key] ||
+        key.replace(/_/g, " ").replace(/\b\w/g,
+            character => character.toUpperCase())
+    );
+
+    const categoryValues = categoryEntries.map(
+        ([, value]) => Number(value) || 0
+    );
+
+
+    // CHART DESIGN
+
+    const gridColor = "rgba(148, 163, 184, 0.13)";
+    const tickColor = "#aab7d0";
+
+    const tooltipStyle = {
+        backgroundColor: "#1b2540",
+        titleColor: "#ffffff",
+        bodyColor: "#dbeafe",
+        borderColor: "rgba(129, 140, 248, 0.35)",
+        borderWidth: 1,
+        padding: 12,
+        displayColors: true
+    };
+
+
+    // HANDLE EMPTY DATA
+
+    function showEmpty(canvasId, emptyId, labels, values) {
+
+        const canvas = document.getElementById(canvasId);
+        const empty = document.getElementById(emptyId);
+
+        const hasData =
+            labels.length > 0 &&
+            values.some(value => Number(value) > 0);
+
+        if (!hasData) {
+            canvas.style.display = "none";
+            empty.style.display = "block";
+        }
+
+        return hasData;
+    }
+
+
+    // CREATE LINE CHARTS
+
+    function createTrendChart(
+        canvasId,
+        emptyId,
+        labels,
+        values,
+        label,
+        color
+    ) {
+
+        if (!showEmpty(canvasId, emptyId, labels, values)) {
+            return;
+        }
+
+        const ctx = document
+            .getElementById(canvasId)
+            .getContext("2d");
+
+        new Chart(ctx, {
+
+            type: "line",
+
+            data: {
+                labels: labels,
+
+                datasets: [{
+                    label: label,
+                    data: values,
+                    borderColor: color,
+                    backgroundColor: color + "22",
+                    fill: true,
+                    tension: 0.35,
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    pointBackgroundColor: color
+                }]
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: tooltipStyle
+                },
+
+                scales: {
+
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: tickColor
+                        }
+                    },
+
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: tickColor,
+                            precision: 0
+                        },
+                        grid: {
+                            color: gridColor
+                        }
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+
+    // WEEKLY CHART
+
+    createTrendChart(
+        "weeklyScanChart",
+        "weeklyEmpty",
+        weeklyLabels,
+        weeklyValues,
+        "Daily scans",
+        "#8b7cff"
+    );
+
+
+    // MONTHLY CHART
+
+    createTrendChart(
+        "monthlyScanChart",
+        "monthlyEmpty",
+        monthlyLabels,
+        monthlyValues,
+        "Monthly scans",
+        "#36cfa5"
+    );
+
+
+    // CATEGORY BAR CHART
+
+    if (
+        categoryLabels.length === 0 ||
+        !categoryValues.some(value => value > 0)
+    ) {
+
+        document.getElementById(
+            "categoryScanChart"
+        ).style.display = "none";
+
+        document.getElementById(
+            "categoryEmpty"
+        ).style.display = "block";
+
+    } else {
+
+        new Chart(
+            document.getElementById(
+                "categoryScanChart"
+            ).getContext("2d"),
+
+            {
+
+                type: "bar",
+
+                data: {
+                    labels: categoryLabels,
+
+                    datasets: [{
+                        label: "Number of scans",
+                        data: categoryValues,
+
+                        backgroundColor: [
+                            "rgba(139, 124, 255, 0.82)",
+                            "rgba(54, 207, 165, 0.82)",
+                            "rgba(59, 185, 220, 0.82)",
+                            "rgba(244, 114, 182, 0.82)",
+                            "rgba(251, 191, 36, 0.82)"
+                        ],
+
+                        borderRadius: 8,
+                        borderSkipped: false
+                    }]
+                },
+
+                options: {
+
+                    indexAxis: "y",
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: tooltipStyle
+                    },
+
+                    scales: {
+
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: tickColor,
+                                precision: 0
+                            },
+                            grid: {
+                                color: gridColor
+                            }
+                        },
+
+                        y: {
+                            ticks: {
+                                color: tickColor
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+
+                    }
+
+                }
+
+            }
+
+        );
+
+    }
+
+
+    // ML PREDICTION DISTRIBUTION
+
+    const mlPredictionCanvas = document.getElementById(
+        "mlPredictionChart"
+    );
+
+    const mlPredictionEmpty = document.getElementById(
+        "mlPredictionEmpty"
+    );
+
+    if (mlScamCount + mlLegitimateCount === 0) {
+
+        mlPredictionCanvas.style.display = "none";
+        mlPredictionEmpty.style.display = "block";
+
+    } else {
+
+        new Chart(
+            mlPredictionCanvas.getContext("2d"),
+
+            {
+
+                type: "doughnut",
+
+                data: {
+
+                    labels: [
+                        "Scam",
+                        "Legitimate"
+                    ],
+
+                    datasets: [{
+
+                        data: [
+                            mlScamCount,
+                            mlLegitimateCount
+                        ],
+
+                        backgroundColor: [
+                            "#f87171",
+                            "#36cfa5"
+                        ],
+
+                        borderWidth: 0,
+                        hoverOffset: 8
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    plugins: {
+
+                        legend: {
+                            position: "bottom",
+                            labels: {
+                                color: tickColor,
+                                padding: 20
+                            }
+                        },
+
+                        tooltip: tooltipStyle
+
+                    }
+
+                }
+
+            }
+
+        );
+
+    }
+
+
+    // ML PROCESSING STATUS
+
+    const mlStatusCanvas = document.getElementById(
+        "mlStatusChart"
+    );
+
+    const mlStatusEmpty = document.getElementById(
+        "mlStatusEmpty"
+    );
+
+    if (mlProcessedCount + mlUnavailableCount === 0) {
+
+        mlStatusCanvas.style.display = "none";
+        mlStatusEmpty.style.display = "block";
+
+    } else {
+
+        new Chart(
+            mlStatusCanvas.getContext("2d"),
+
+            {
+
+                type: "doughnut",
+
+                data: {
+
+                    labels: [
+                        "ML Processed",
+                        "Unavailable / Not Processed"
+                    ],
+
+                    datasets: [{
+
+                        data: [
+                            mlProcessedCount,
+                            mlUnavailableCount
+                        ],
+
+                        backgroundColor: [
+                            "#8b7cff",
+                            "#fbbf24"
+                        ],
+
+                        borderWidth: 0,
+                        hoverOffset: 8
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    plugins: {
+
+                        legend: {
+                            position: "bottom",
+                            labels: {
+                                color: tickColor,
+                                padding: 15
+                            }
+                        },
+
+                        tooltip: tooltipStyle
+
+                    }
+
+                }
+
+            }
+
+        );
+
+    }
+
+
+    // RULE-BASED VS ML COMPARISON CHART
+
+    const comparisonCanvas = document.getElementById(
+        "comparisonChart"
+    );
+
+    const comparisonEmpty = document.getElementById(
+        "comparisonEmpty"
+    );
+
+    const riskLabels = ["High Risk", "Medium Risk", "Low Risk"];
+
+    const riskKeys = ["High", "Medium", "Low"];
+
+    const scamValues = riskKeys.map(
+        risk => Number(comparisonMatrix[risk]?.Scam || 0)
+    );
+
+    const legitimateValues = riskKeys.map(
+        risk => Number(comparisonMatrix[risk]?.Legitimate || 0)
+    );
+
+    if (comparisonTotal === 0) {
+
+        comparisonCanvas.style.display = "none";
+        comparisonEmpty.style.display = "block";
+
+    } else {
+
+        new Chart(
+            comparisonCanvas.getContext("2d"),
+
+            {
+
+                type: "bar",
+
+                data: {
+
+                    labels: riskLabels,
+
+                    datasets: [
+
+                        {
+                            label: "ML: Scam",
+                            data: scamValues,
+                            backgroundColor: "#f87171",
+                            borderRadius: 6
+                        },
+
+                        {
+                            label: "ML: Legitimate",
+                            data: legitimateValues,
+                            backgroundColor: "#36cfa5",
+                            borderRadius: 6
+                        }
+
+                    ]
+
+                },
+
+                options: {
+
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    scales: {
+
+                        x: {
+                            ticks: {
+                                color: tickColor
+                            },
+                            grid: {
+                                display: false
+                            }
+                        },
+
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: tickColor,
+                                precision: 0
+                            },
+                            grid: {
+                                color: gridColor
+                            }
+                        }
+
+                    },
+
+                    plugins: {
+
+                        legend: {
+                            position: "bottom",
+                            labels: {
+                                color: tickColor,
+                                padding: 18
+                            }
+                        },
+
+                        tooltip: tooltipStyle
+
+                    }
+
+                }
+
+            }
+
+        );
+
+    }
+
+});
+
+</script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

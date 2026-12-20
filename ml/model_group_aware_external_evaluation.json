@@ -1,0 +1,47 @@
+{
+    "evaluation_type": "Independent external dataset evaluation",
+    "dataset": "SMS Spam Collection",
+    "total_messages": 5574,
+    "legitimate_messages": 4827,
+    "spam_messages": 747,
+    "invalid_rows_skipped": 0,
+    "model_file": "model_group_aware_candidate.json",
+    "algorithm": "TF-IDF + Class-Weighted Logistic Regression",
+    "model_feature_count": 4915,
+    "decision_threshold": 0.5,
+    "metrics": {
+        "accuracy": 0.4514,
+        "scam_precision": 0.1818,
+        "scam_recall": 0.8835,
+        "scam_f1_score": 0.3015,
+        "legitimate_precision": 0.9552,
+        "legitimate_recall": 0.3845,
+        "legitimate_f1_score": 0.5483,
+        "macro_f1_score": 0.4249,
+        "confusion_matrix": {
+            "labels": [
+                "legitimate",
+                "scam"
+            ],
+            "actual_legitimate": {
+                "predicted_legitimate": 1856,
+                "predicted_scam": 2971
+            },
+            "actual_scam": {
+                "predicted_legitimate": 87,
+                "predicted_scam": 660
+            }
+        }
+    },
+    "confidence": {
+        "mean": 0.5385,
+        "minimum": 0.5,
+        "below_60_percent": 5226,
+        "below_70_percent": 5567
+    },
+    "training_performed": false,
+    "model_modified": false,
+    "original_model_modified": false,
+    "original_dataset_modified": false,
+    "sqlite_database_modified": false
+}

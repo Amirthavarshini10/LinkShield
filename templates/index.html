@@ -1,0 +1,338 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | LinkShield{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">SMART SCAM DETECTION</span>
+
+        <h1>
+            Stay Safe in the <span>Digital World</span>
+        </h1>
+
+        <p>
+            Detect suspicious URLs, phishing attempts, fake job offers,
+            shopping scams, fraudulent messages, malicious QR codes
+            and dangerous shortened links with LinkShield.
+        </p>
+
+        <a href="#services" class="primary-button">
+            Explore Protection
+        </a>
+
+    </div>
+
+    <div class="hero-shield">
+        <div class="shield-circle">🛡️</div>
+        <p>Your Digital Safety Partner</p>
+    </div>
+
+</section>
+
+
+<!-- PROTECTION SERVICES -->
+
+<section class="features" id="services">
+
+    <div class="section-heading">
+        <h2>Our Protection Services</h2>
+        <p>Choose a service to start your security analysis.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <button type="button" class="feature-card service-card"
+                data-scan-type="url">
+            <div class="feature-icon">🔗</div>
+            <h3>URL Scanner</h3>
+            <p>Analyze suspicious website addresses and URL patterns.</p>
+            <span class="card-action">Start Testing →</span>
+        </button>
+
+        <button type="button" class="feature-card service-card"
+                data-scan-type="phishing">
+            <div class="feature-icon">🎣</div>
+            <h3>Phishing Detection</h3>
+            <p>Identify possible phishing and brand impersonation indicators.</p>
+            <span class="card-action">Start Testing →</span>
+        </button>
+
+        <button type="button" class="feature-card service-card"
+                data-scan-type="job">
+            <div class="feature-icon">💼</div>
+            <h3>Job Scam Detection</h3>
+            <p>Analyze job offers for suspicious recruitment practices.</p>
+            <span class="card-action">Start Testing →</span>
+        </button>
+
+        <button type="button" class="feature-card service-card"
+                data-scan-type="shopping">
+            <div class="feature-icon">🛒</div>
+            <h3>Shopping Scam Detection</h3>
+            <p>Identify suspicious online shopping claims and payment requests.</p>
+            <span class="card-action">Start Testing →</span>
+        </button>
+
+        <button type="button" class="feature-card service-card"
+                data-scan-type="message">
+            <div class="feature-icon">💬</div>
+            <h3>Message Scam Detection</h3>
+            <p>Analyze suspicious SMS messages and fraudulent claims.</p>
+            <span class="card-action">Start Testing →</span>
+        </button>
+
+        <!-- QR CODE SCANNER -->
+
+        <button type="button" class="feature-card service-card"
+                data-scan-type="qr">
+            <div class="feature-icon">📷</div>
+            <h3>QR Code Threat Detection</h3>
+            <p>Upload QR code images to decode and analyze suspicious links.</p>
+            <span class="card-action">Start Testing →</span>
+        </button>
+
+        <!-- SHORTENED URL ANALYZER -->
+
+        <button type="button" class="feature-card service-card"
+                data-scan-type="shortened_url">
+            <div class="feature-icon">🔍</div>
+            <h3>Shortened URL Analysis</h3>
+            <p>Expand shortened links and inspect their redirect destinations.</p>
+            <span class="card-action">Start Testing →</span>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- TEXT-BASED SCANNER FORM -->
+
+<section class="scanner-section" id="scanner" hidden>
+
+    <div class="section-heading">
+
+        <span class="hero-tag">PROTECTION CENTER</span>
+
+        <h2 id="scannerTitle">Security Analysis</h2>
+
+        <p id="scannerDescription">
+            Enter the content you want to analyze.
+        </p>
+
+    </div>
+
+    <div class="scanner-card">
+
+        <form action="{{ url_for('scan') }}"
+              method="POST"
+              id="scanForm">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <input type="hidden"
+                   name="scan_type"
+                   id="scan_type">
+
+            <label for="content" id="contentLabel">
+                Enter Content
+            </label>
+
+            <textarea
+                name="content"
+                id="content"
+                rows="7"
+                maxlength="20000"
+                placeholder="Enter content to analyze..."
+                required
+            ></textarea>
+
+            <div class="input-hint">
+                Maximum 20,000 characters.
+            </div>
+
+            <button type="submit"
+                    class="primary-button scan-button">
+                Analyze Now →
+            </button>
+
+            <button type="button"
+                    class="secondary-button back-button"
+                    id="backToServices">
+                ← Back to Services
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- QR CODE IMAGE SCANNER -->
+
+<section class="scanner-section" id="qrScanner" hidden>
+
+    <div class="section-heading">
+
+        <span class="hero-tag">QR SECURITY ANALYSIS</span>
+
+        <h2>QR Code Threat Detection</h2>
+
+        <p>
+            Upload a QR code image to decode its content and check
+            for suspicious URL patterns.
+        </p>
+
+    </div>
+
+    <div class="scanner-card">
+
+        <form
+            action="{{ url_for('scan_qr') }}"
+            method="POST"
+            id="qrScanForm"
+            enctype="multipart/form-data"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <label for="qr_image">
+                Select QR Code Image
+            </label>
+
+            <input
+                type="file"
+                name="qr_image"
+                id="qr_image"
+                accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+                required
+            >
+
+            <div class="input-hint">
+                Supported formats: PNG, JPG, JPEG and WEBP.
+                Maximum image size: 5 MB.
+            </div>
+
+            <button
+                type="submit"
+                class="primary-button scan-button"
+            >
+                Analyze QR Code →
+            </button>
+
+            <button
+                type="button"
+                class="secondary-button back-button"
+                id="backFromQR"
+            >
+                ← Back to Services
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- SHORTENED URL ANALYZER -->
+
+<section class="scanner-section" id="shortenedUrlScanner" hidden>
+
+    <div class="section-heading">
+
+        <span class="hero-tag">REDIRECT SECURITY ANALYSIS</span>
+
+        <h2>Shortened URL Analysis</h2>
+
+        <p>
+            Enter a shortened link to expand its redirect chain
+            and inspect its final destination for potential threats.
+        </p>
+
+    </div>
+
+    <div class="scanner-card">
+
+        <form
+            action="{{ url_for('scan_shortened_url') }}"
+            method="POST"
+            id="shortenedUrlForm"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <label for="shortened_url">
+                Enter Shortened URL
+            </label>
+
+            <input
+                type="url"
+                name="content"
+                id="shortened_url"
+                maxlength="2048"
+                placeholder="Example: https://bit.ly/your-link"
+                required
+            >
+
+            <div class="input-hint">
+                Supported services include bit.ly, tinyurl.com,
+                t.co and other configured URL shorteners.
+                Maximum URL length: 2048 characters.
+            </div>
+
+            <button
+                type="submit"
+                class="primary-button scan-button"
+            >
+                Expand and Analyze →
+            </button>
+
+            <button
+                type="button"
+                class="secondary-button back-button"
+                id="backFromShortenedUrl"
+            >
+                ← Back to Services
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- SAFETY NOTICE -->
+
+<section class="safety-note">
+
+    <h3>⚠️ Important Safety Notice</h3>
+
+    <p>
+        LinkShield uses rule-based indicators to identify potentially
+        suspicious content. A low-risk result does not guarantee safety.
+        QR code links are analyzed without automatically opening them.
+        Shortened links are checked through controlled redirect analysis.
+        Always verify websites and messages independently.
+    </p>
+
+</section>
+
+{% endblock %}

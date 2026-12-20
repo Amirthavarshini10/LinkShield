@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block title %}About | LinkShield{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <span class="hero-tag">ABOUT THE PROJECT</span>
+    <h1>About LinkShield</h1>
+    <p>Smart Scam Detection System</p>
+</section>
+
+<section class="about-card">
+
+    <h2>Our Project</h2>
+
+    <p>
+        LinkShield is a web-based scam detection system designed to
+        identify suspicious digital content using rule-based analysis.
+        It helps users examine URLs, phishing indicators, fake job offers,
+        suspicious shopping information and fraudulent messages.
+    </p>
+
+    <h2>Our Objectives</h2>
+
+    <ul>
+        <li>Identify suspicious website addresses.</li>
+        <li>Detect possible phishing and brand impersonation indicators.</li>
+        <li>Analyze job offers for common recruitment scam patterns.</li>
+        <li>Identify suspicious online shopping practices.</li>
+        <li>Analyze messages for fraudulent requests and suspicious links.</li>
+        <li>Provide risk scores and understandable explanations.</li>
+        <li>Maintain scan history and generate PDF reports.</li>
+    </ul>
+
+    <h2>Technology Stack</h2>
+
+    <div class="technology-grid">
+        <span>Python</span>
+        <span>Flask</span>
+        <span>SQLite</span>
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+    </div>
+
+    <h2>Important Disclaimer</h2>
+
+    <p>
+        LinkShield provides rule-based analysis based on predefined
+        indicators. It cannot guarantee that a website, message or job
+        offer is safe or fraudulent. Users should independently verify
+        important information.
+    </p>
+
+</section>
+
+{% endblock %}

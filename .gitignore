@@ -1,0 +1,97 @@
+# ==========================================
+# PYTHON CACHE
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==========================================
+# VIRTUAL ENVIRONMENTS
+# ==========================================
+.venv/
+venv/
+env/
+
+# ==========================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# IDE SETTINGS
+# ==========================================
+.vscode/
+
+# ==========================================
+# PYTEST AND COVERAGE
+# ==========================================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# TEMPORARY AND LOG FILES
+# ==========================================
+*.log
+*.tmp
+*.bak
+
+# ==========================================
+# DATABASE AND BACKUPS
+# ==========================================
+database/*backup*.db
+database/linkshield.db
+backups/
+
+# ==========================================
+# TEST-GENERATED QR IMAGES
+# ==========================================
+qr_normal_test.png
+qr_suspicious_test.png
+qr_text_test.png
+linkshield_plain_tinyurl_qr.png
+
+# ==========================================
+# LARGE EXTERNAL ML DATASETS
+# ==========================================
+ml/external_sources/
+ml/external_data/SMSSpamCollection
+ml/external_test/
+
+# ==========================================
+# EXPERIMENTAL ML MODELS
+# ==========================================
+ml/category_model_candidate.json
+ml/model_group_aware_candidate.json
+
+# ==========================================
+# ML MODEL BACKUPS
+# ==========================================
+ml/model_backup_*.json
+ml/category_model_backup_*.json
+ml/dataset_backup_*.csv
+
+# ==========================================
+# INTERMEDIATE ML REVIEW FILES
+# ==========================================
+ml/manual_fraud_approval_queue*.csv
+ml/manual_fraud_review_candidate.csv
+ml/manual_fraud_experimental_dataset.csv
+ml/category_review.csv
+ml/category_suggestions.csv
+ml/category_annotation_errors.csv
+ml/category_annotation_template.csv
+ml/fraud_dataset_additions.csv
+ml/spam_dataset_additions.csv
+ml/manual_fraud_examples.csv
+ml/reports/manual_review_dataset.csv
+ml/category_audit_report.csv
+ml/uncategorized_scams.csv
+
+# ==========================================
+# OPERATING SYSTEM FILES
+# ==========================================
+.DS_Store
+Thumbs.db

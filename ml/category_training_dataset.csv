@@ -1,0 +1,361 @@
+﻿dataset_row,text,category_labels,Phishing,Credential Theft,Banking Fraud,UPI & Payment Fraud,Lottery & Prize Scams,Advance Fee Scams,Fake Job Scams,Scholarship Scams,Loan Scams,Investment Scams,Fake Shopping Scams,Refund & Tax Scams,Gift & Giveaway Scams,Delivery Scams,SIM & Telecom Scams,Government Impersonation,Threat & Urgency Scams,Identity Theft,Wallet & Transaction Fraud,Malicious Links & QR Threats,Cryptocurrency Scams,Utility Impersonation,Law Enforcement Impersonation,Education Admission Scams,Recovery Scams,Remote Access & Screen Sharing Fraud,Credit Card Reward Fraud
+2,Congratulations you won a lottery prize claim your reward now,Lottery & Prize Scams,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+3,Share your OTP to receive your prize money,Credential Theft; Lottery & Prize Scams,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+4,Your bank account is blocked verify your details immediately,Banking Fraud; Threat & Urgency Scams,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+5,Pay a registration fee to confirm your job selection,Advance Fee Scams; Fake Job Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+6,Click this link immediately to claim your free gift,Gift & Giveaway Scams; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+7,Your account will be suspended unless you verify your password,Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+8,Send your bank details to receive a cash reward,Banking Fraud; Lottery & Prize Scams; Identity Theft,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+9,You have been selected for a guaranteed prize without any application,Lottery & Prize Scams,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+10,Pay processing charges to release your winning amount,Lottery & Prize Scams; Advance Fee Scams,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+11,Urgent action required provide your PIN to unlock your account,Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+26,Your KYC details have expired send your OTP to reactivate your account,Credential Theft; Banking Fraud,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+27,Congratulations your mobile number has won a cash prize,Lottery & Prize Scams,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+28,Pay a small fee to receive your international lottery winnings,Lottery & Prize Scams; Advance Fee Scams,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+29,Your debit card is blocked click this link to activate it,Banking Fraud; Threat & Urgency Scams; Malicious Links & QR Threats,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0
+30,Work from home and earn thousands daily pay the joining fee now,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+31,Your bank account will be closed today confirm your PIN immediately,Banking Fraud; Credential Theft; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+32,Claim your free smartphone by sharing your personal information,Gift & Giveaway Scams; Identity Theft,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+33,You have received a refund provide your card number to collect it,Refund & Tax Scams; Identity Theft,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+34,Invest today and double your money within twenty four hours,Investment Scams,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+35,Your parcel is on hold pay the delivery release charge immediately,Delivery Scams; Advance Fee Scams; Threat & Urgency Scams,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0
+36,Send your Aadhaar number and OTP to receive government benefits,Government Impersonation; Identity Theft; Credential Theft,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0
+37,Your salary is ready pay the verification fee to withdraw it,Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+38,Limited offer claim your free gift by entering your banking password,Gift & Giveaway Scams; Credential Theft,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+39,Your account has suspicious activity share your OTP with our agent,Credential Theft; Banking Fraud,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+40,Pay the security deposit to get your guaranteed work from home job,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+41,You are the lucky winner of a brand new car claim it now,Lottery & Prize Scams,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+42,Your tax refund is waiting click the link and enter your bank details,Refund & Tax Scams; Banking Fraud; Identity Theft,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+43,Transfer money now to avoid legal action against your account,Threat & Urgency Scams; UPI & Payment Fraud,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+44,Your SIM card will be deactivated verify your details through this link,SIM & Telecom Scams; Threat & Urgency Scams; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0,0,0,0,0,0,0
+45,Receive an instant loan without documents pay the advance processing fee,Loan Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+46,Your online shopping reward is ready share your card details to redeem it,Fake Shopping Scams; Identity Theft,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+47,Congratulations you have been selected for a prize draw you never entered,Lottery & Prize Scams,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+48,Send money to unlock your frozen digital wallet,UPI & Payment Fraud; Wallet & Transaction Fraud,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+49,Your bank representative needs your confidential password for verification,Credential Theft; Banking Fraud,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+50,Pay registration charges now to secure your overseas job,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+51,Your electricity connection will be disconnected pay through this unknown link,Utility Impersonation; Threat & Urgency Scams; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0
+52,Click here to receive an unexpected inheritance payment,Lottery & Prize Scams,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+53,Your credit card reward points are expiring provide your CVV to redeem them,Credential Theft; Credit Card Reward Fraud; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1
+54,Earn easy money by depositing funds into this account immediately,Investment Scams,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+55,Your parcel cannot be delivered until you submit your banking OTP,Credential Theft; Delivery Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+56,Your online account is compromised share your password to secure it,Credential Theft,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+57,Pay a refundable fee to confirm your scholarship approval,Scholarship Scams; Advance Fee Scams,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+58,Your lottery ticket has won a huge amount send your identity documents,Lottery & Prize Scams; Identity Theft,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+59,An unknown transaction was detected transfer your balance to this safe account,Banking Fraud; Wallet & Transaction Fraud,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+60,Get a guaranteed government job by paying the selection fee,Fake Job Scams; Advance Fee Scams; Government Impersonation,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+61,Your free vacation package is confirmed pay the booking verification charge,Gift & Giveaway Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+62,Your bank account needs immediate verification through this unofficial website,Phishing; Banking Fraud; Malicious Links & QR Threats,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+63,Send your ATM PIN to receive the pending payment,Credential Theft,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+64,Your insurance claim is approved pay the release fee today,Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+65,Your mobile recharge reward is waiting share your OTP now,Credential Theft,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+106,Your bank account will be permanently blocked unless you share your OTP,Credential Theft; Banking Fraud; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+107,Congratulations you have won a cash reward in our lucky draw,Lottery & Prize Scams,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+108,Pay the document verification fee to receive your job offer letter,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+109,Your credit card has been suspended click this link to restore access,Banking Fraud; Threat & Urgency Scams; Malicious Links & QR Threats,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0
+110,Send your UPI PIN to receive the money in your account,Credential Theft; UPI & Payment Fraud,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+111,Your online shopping refund is pending provide your CVV immediately,Credential Theft; Fake Shopping Scams; Refund & Tax Scams,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+112,Earn a fixed daily income by paying a one time joining amount,Investment Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+113,Your account has been selected for a special bonus claim it now,Gift & Giveaway Scams,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+114,Pay the courier customs fee through this link to release your parcel,Delivery Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+115,Your bank security team requires your password to prevent account closure,Credential Theft; Banking Fraud; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+116,Get an instant loan by paying an advance approval charge,Loan Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+117,Your mobile number has won a free luxury gift collect it today,SIM & Telecom Scams; Lottery & Prize Scams; Gift & Giveaway Scams,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+118,Transfer the verification amount to activate your prize account,Advance Fee Scams; Lottery & Prize Scams,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+119,Your scholarship is approved send your bank OTP to receive the funds,Credential Theft; Scholarship Scams,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+120,Your electricity service will stop today unless you pay through this link,Utility Impersonation; Threat & Urgency Scams; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0
+121,Share your personal documents to claim an unexpected cash benefit,Identity Theft,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+122,Your debit card will expire today verify your details immediately,Banking Fraud; Threat & Urgency Scams; Credential Theft,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+123,Pay the interview confirmation charge to secure your selection,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+124,Your digital wallet is locked send your secret recovery code,Credential Theft; Wallet & Transaction Fraud,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+125,Click this unknown link to receive your pending government payment,Government Impersonation; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0
+126,Your tax account has an urgent issue pay the penalty immediately,Refund & Tax Scams; Threat & Urgency Scams,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+127,Deposit money now to unlock your guaranteed investment profit,Investment Scams,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+128,Your package is delayed submit your card information to reschedule delivery,Delivery Scams; Identity Theft,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0
+129,Send your account password to our support agent for immediate assistance,Credential Theft,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+130,Claim your free laptop by paying a refundable registration amount,Fake Shopping Scams; Gift & Giveaway Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+131,Your insurance policy bonus is ready pay the withdrawal fee,Advance Fee Scams; Refund & Tax Scams,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+132,Your bank has detected fraud move your money to this new account,Banking Fraud; Wallet & Transaction Fraud,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+133,Receive a guaranteed job abroad by paying the agent today,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+134,Your ATM card is blocked share your PIN to reactivate it,Credential Theft; Banking Fraud; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+135,Your payment failed enter your banking credentials using this link,Credential Theft; UPI & Payment Fraud; Malicious Links & QR Threats,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+136,Congratulations you are eligible for a large prize without entering any contest,Lottery & Prize Scams,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+137,Pay a small activation charge to receive your free smartphone,Advance Fee Scams; Gift & Giveaway Scams,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+138,Your account will be deleted unless you confirm your password now,Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+139,Send your OTP to cancel an unknown transaction immediately,Credential Theft; Banking Fraud; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+140,Your parcel is waiting pay an urgent redelivery fee using this link,Delivery Scams; Advance Fee Scams; Threat & Urgency Scams; Malicious Links & QR Threats,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,1,0,0,0,0,0,0,0
+141,Your online account has won a reward share your banking details,Identity Theft; Banking Fraud; Gift & Giveaway Scams,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+142,Invest today and receive guaranteed returns without any risk,Investment Scams,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+143,Your job application is selected pay the background check fee now,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+144,Your bank refund is ready provide your card PIN to collect it,Credential Theft; Banking Fraud; Refund & Tax Scams,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+145,Your SIM will be blocked unless you share your identity verification code,SIM & Telecom Scams; Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0
+186,Your bank account has been selected for a special cash reward claim it now,Banking Fraud; Lottery & Prize Scams,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+187,Pay the refundable security fee to receive your confirmed job offer,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+188,Your OTP is required to stop an unauthorized bank transaction,Credential Theft; Banking Fraud,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+189,Click this link to unlock your free shopping voucher,Fake Shopping Scams; Gift & Giveaway Scams; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+190,Your account verification failed send your password to restore access,Phishing; Credential Theft,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+191,Deposit a processing amount to withdraw your lottery winnings,Lottery & Prize Scams; Advance Fee Scams,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+192,Your mobile number has been selected for a guaranteed prize,Lottery & Prize Scams; SIM & Telecom Scams,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+193,Send your debit card number and PIN to receive the refund,Credential Theft; Refund & Tax Scams; Identity Theft,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+194,Your parcel is held at customs pay the urgent release charge,Delivery Scams; Advance Fee Scams; Threat & Urgency Scams,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0
+195,Get a work from home job immediately by paying a registration fee,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+196,Your bank account will be deactivated share your OTP for verification,Credential Theft; Banking Fraud; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+197,Claim your unexpected insurance bonus by providing your account details,Identity Theft; Refund & Tax Scams,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+198,Pay the activation fee to receive your free gift card,Advance Fee Scams; Gift & Giveaway Scams,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+199,Your loan is approved transfer the advance fee to release the money,Loan Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+200,Your account has been hacked send your password to our security team,Credential Theft,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+201,Congratulations you have won a cash prize in an online contest,Lottery & Prize Scams,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+202,Share your UPI PIN to receive the pending scholarship amount,Credential Theft; UPI & Payment Fraud; Scholarship Scams,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+203,Your electricity connection will be cancelled unless you pay immediately,Utility Impersonation; Threat & Urgency Scams,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0
+204,Pay the job placement charge to guarantee your selection,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+205,Your credit card reward is expiring enter your CVV to claim it,Credential Theft; Credit Card Reward Fraud; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1
+206,Send your identity documents to receive an unclaimed government grant,Government Impersonation; Identity Theft,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0
+207,Your bank refund is waiting verify your account through this unknown link,Phishing; Banking Fraud; Refund & Tax Scams; Malicious Links & QR Threats,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+208,Transfer a small amount to activate your prize withdrawal,Lottery & Prize Scams; Advance Fee Scams,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+209,Your SIM card will be blocked unless you provide your OTP,Credential Theft; SIM & Telecom Scams; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0
+210,Invest in this scheme today and get guaranteed double returns,Investment Scams,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+211,Your package delivery failed pay a redelivery fee using this link,Delivery Scams; Advance Fee Scams; Malicious Links & QR Threats,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+212,Your account is frozen send your secret recovery code immediately,Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+213,Pay the scholarship processing fee to receive your approved funds,Scholarship Scams; Advance Fee Scams,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+214,Your password has expired share your current password to renew it,Credential Theft,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+215,Claim a free holiday package by paying a confirmation charge,Gift & Giveaway Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+216,Your bank needs your ATM PIN to complete a security check,Credential Theft; Banking Fraud,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+217,Send money now to avoid a police complaint against your account,Law Enforcement Impersonation; UPI & Payment Fraud; Threat & Urgency Scams,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0
+218,Your online payment is pending share your OTP to complete it,Credential Theft; UPI & Payment Fraud,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+219,Get a guaranteed overseas job by paying the visa processing agent,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+220,Your mobile wallet has received a bonus withdraw it through this link,Wallet & Transaction Fraud; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0
+221,Pay a small amount to unlock your blocked reward points,Advance Fee Scams; Credit Card Reward Fraud,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+222,Your tax refund will expire today provide your banking credentials,Credential Theft; Refund & Tax Scams; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+223,Your account has won a special reward share your personal details,Gift & Giveaway Scams; Identity Theft,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+224,Send your card CVV to confirm the delivery of your free gift,Credential Theft; Gift & Giveaway Scams; Identity Theft,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+225,Your bank account is at risk transfer all funds to this safe account,Banking Fraud; Wallet & Transaction Fraud,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+266,Your bank account will be closed unless you verify your OTP immediately,Credential Theft; Banking Fraud; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+267,Congratulations you have been chosen to receive a free cash prize,Lottery & Prize Scams,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+268,Pay the job confirmation fee to receive your appointment letter,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+269,Your ATM card is blocked send your PIN to restore access,Credential Theft; Banking Fraud; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+270,Claim your exclusive reward by entering your banking password,Credential Theft; Gift & Giveaway Scams,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+271,Your parcel is waiting pay the urgent delivery fee now,Delivery Scams; Advance Fee Scams; Threat & Urgency Scams,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0
+272,Transfer a processing fee to release your lottery winnings,Lottery & Prize Scams; Advance Fee Scams,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+273,Your scholarship payment is ready share your OTP to receive it,Credential Theft; Scholarship Scams,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+274,Get a guaranteed job offer by paying the recruitment charge,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+275,Your mobile number has won a new smartphone claim it today,SIM & Telecom Scams; Lottery & Prize Scams; Gift & Giveaway Scams,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+276,Send your credit card CVV to complete your account verification,Credential Theft; Phishing,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+277,Your bank account has suspicious activity click this unknown link,Banking Fraud; Malicious Links & QR Threats,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+278,Pay an advance amount to unlock your approved personal loan,Loan Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+279,Your free gift is reserved provide your card details immediately,Gift & Giveaway Scams; Identity Theft; Threat & Urgency Scams,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0
+280,Your SIM card will be disconnected unless you share your verification code,SIM & Telecom Scams; Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0
+281,Deposit money today to receive guaranteed investment returns,Investment Scams,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+282,Your tax refund is ready enter your bank password to claim it,Credential Theft; Refund & Tax Scams,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+283,Send your UPI PIN to receive the pending cashback amount,Credential Theft; UPI & Payment Fraud,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+284,Pay the interview registration fee to secure your job selection,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+285,Your digital wallet is blocked share your recovery password now,Credential Theft; Wallet & Transaction Fraud; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0
+286,Claim your prize by paying a small account activation fee,Lottery & Prize Scams; Advance Fee Scams,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+287,Your electricity connection will be disconnected pay through this link,Utility Impersonation; Threat & Urgency Scams; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0
+288,Your account will be suspended today provide your confidential OTP,Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+289,Send your personal details to receive an unexpected government grant,Government Impersonation; Identity Theft,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0
+290,Your online order is held pay the customs fee through this link,Delivery Scams; Advance Fee Scams; Malicious Links & QR Threats,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+291,Get a work from home opportunity by paying the joining amount,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+292,Your bank needs your password to cancel a suspicious transaction,Banking Fraud; Credential Theft,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+293,Your insurance bonus is approved pay the release charge now,Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+294,Transfer your savings to this safe account to prevent bank fraud,Banking Fraud; Wallet & Transaction Fraud,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+295,Your credit card reward points will expire share your CVV,Credit Card Reward Fraud; Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1
+296,Pay a refundable deposit to receive your overseas job offer,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+297,Your account has won a special reward click here to claim it,Gift & Giveaway Scams; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+298,Send your Aadhaar OTP to complete the government benefit process,Government Impersonation; Identity Theft; Credential Theft,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0
+299,Your parcel cannot be delivered unless you pay a redelivery charge,Delivery Scams; Advance Fee Scams; Threat & Urgency Scams,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0
+300,Your password is expiring send your current password to renew it,Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+301,Invest a small amount now and receive ten times the profit,Investment Scams,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+302,Your bank refund is waiting provide your debit card PIN,Banking Fraud; Refund & Tax Scams; Credential Theft,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+303,Pay a scholarship processing charge to release your approved amount,Scholarship Scams; Advance Fee Scams,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+304,Your mobile recharge has won a cash reward claim it immediately,Gift & Giveaway Scams; Lottery & Prize Scams,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+305,Send money to verify your account and avoid permanent suspension,Phishing; UPI & Payment Fraud; Threat & Urgency Scams,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+306,Your job application is selected pay the document clearance fee,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+307,Click this link to receive your unclaimed lottery payment,Lottery & Prize Scams; Malicious Links & QR Threats,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+308,Your account security is at risk share your OTP with our agent,Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+309,Pay the registration amount to activate your free shopping voucher,Fake Shopping Scams; Gift & Giveaway Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+310,Your loan amount is ready transfer the advance processing fee,Loan Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+311,Your bank account has been selected for an exclusive cash bonus,Banking Fraud; Gift & Giveaway Scams,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+312,Send your ATM details to receive the pending payment,Banking Fraud; Credential Theft,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+313,Your delivery is delayed pay an immediate parcel release charge,Delivery Scams; Advance Fee Scams; Threat & Urgency Scams,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0
+314,Your account will be deleted unless you confirm your password,Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+315,Pay the visa agent now to guarantee an overseas employment opportunity,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+316,Your online wallet has received a reward share your secret code,Credential Theft; Wallet & Transaction Fraud,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+317,Your tax penalty must be paid immediately through this unknown link,Refund & Tax Scams; Threat & Urgency Scams; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0
+318,Claim your free holiday by paying the confirmation amount,Gift & Giveaway Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+319,Your debit card is inactive send your PIN to reactivate it,Banking Fraud; Credential Theft,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+320,Transfer money to unlock your blocked bank account,Banking Fraud; UPI & Payment Fraud; Threat & Urgency Scams,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+321,Your application has won a prize provide your bank details,Lottery & Prize Scams; Banking Fraud; Identity Theft,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+322,Pay a small fee to withdraw your guaranteed investment profit,Investment Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+323,Your electricity bill is overdue share your OTP to avoid disconnection,Utility Impersonation; Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0
+324,Your account has received an unexpected refund click here to collect it,Refund & Tax Scams; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+325,Send your password to our bank representative for verification,Credential Theft; Banking Fraud,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+326,Your parcel is held at the warehouse pay the release fee now,Delivery Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+327,Your job selection is confirmed pay the security deposit immediately,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+328,Your free laptop is ready pay the delivery activation charge,Fake Shopping Scams; Gift & Giveaway Scams; Delivery Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+329,Share your card number and CVV to receive your cashback,Credential Theft; Identity Theft; Credit Card Reward Fraud,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1
+330,Your bank account needs urgent verification through this unofficial website,Phishing; Banking Fraud; Malicious Links & QR Threats,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+331,Your scholarship will be cancelled unless you share your bank OTP,Scholarship Scams; Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+332,Pay the prize claim fee to receive your winning amount,Lottery & Prize Scams; Advance Fee Scams,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+333,Your mobile account is blocked send your secret verification code,SIM & Telecom Scams; Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0
+334,Earn unlimited money daily by investing in this guaranteed scheme,Investment Scams,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+335,Your account has been chosen for a special reward claim it now,Gift & Giveaway Scams; Lottery & Prize Scams,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+336,Send your banking password to stop an unauthorized transaction,Credential Theft; Banking Fraud; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+337,Pay a refundable fee to confirm your work from home position,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+338,Your credit card is blocked click this link and enter your PIN,Credit Card Reward Fraud; Credential Theft; Threat & Urgency Scams; Malicious Links & QR Threats,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1
+339,Your insurance payment is ready provide your confidential account details,Refund & Tax Scams; Identity Theft; Credential Theft,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+340,Deposit the processing charge to receive your approved grant,Advance Fee Scams; Government Impersonation,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+341,Your SIM will expire today share your OTP to continue service,SIM & Telecom Scams; Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0
+342,Your bank has detected a problem transfer funds to this new account,Banking Fraud; Wallet & Transaction Fraud,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+343,Pay the courier agent through this link to release your free gift,Delivery Scams; Gift & Giveaway Scams; Advance Fee Scams; Malicious Links & QR Threats,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+344,Your online account has won a guaranteed cash prize,Lottery & Prize Scams; Gift & Giveaway Scams,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+345,Send your personal identification number to activate your refund,Credential Theft; Refund & Tax Scams; Identity Theft,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+346,Your account is frozen pay the unlocking fee immediately,Banking Fraud; Advance Fee Scams; Threat & Urgency Scams,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+347,Claim your international lottery reward by sharing your bank details,Lottery & Prize Scams; Banking Fraud; Identity Theft,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+348,Your job offer will expire unless you pay the selection fee,Fake Job Scams; Advance Fee Scams; Threat & Urgency Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+349,Your payment is pending enter your card password through this link,Credential Theft; Phishing; Malicious Links & QR Threats,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+350,Pay an advance amount to receive your guaranteed government job,Fake Job Scams; Government Impersonation; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+351,Your bank needs your OTP to protect your account from suspension,Banking Fraud; Credential Theft; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+352,Your free reward is waiting share your confidential details now,Gift & Giveaway Scams; Identity Theft,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+353,Transfer the verification amount to receive your approved loan,Loan Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+354,Your parcel will be returned unless you pay the urgent delivery fee,Delivery Scams; Advance Fee Scams; Threat & Urgency Scams,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0
+355,Your account has received a bonus click here to withdraw it,Gift & Giveaway Scams; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+356,Send your UPI PIN to complete the refund process,Credential Theft; UPI & Payment Fraud; Refund & Tax Scams,0,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+357,Your mobile number won a luxury gift pay the collection fee,SIM & Telecom Scams; Gift & Giveaway Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+358,Your bank account will be permanently blocked unless you verify immediately,Banking Fraud; Credential Theft; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+359,Pay a small amount to unlock your prize money,Lottery & Prize Scams; Advance Fee Scams,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+360,Your online banking access is suspended share your password to restore it,Banking Fraud; Credential Theft; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+361,Your job application is approved pay the training registration fee,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+362,Your scholarship amount is waiting provide your ATM PIN,Scholarship Scams; Credential Theft,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+363,Click here to claim your free electronic gift today,Gift & Giveaway Scams,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+364,Your account has suspicious activity send your recovery code now,Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+365,Pay the customs charge to receive your international parcel,Delivery Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+366,Your bank refund requires your card CVV and OTP,Banking Fraud; Credential Theft; Refund & Tax Scams; Identity Theft,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+367,Your investment profit is guaranteed transfer money to activate it,Investment Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+368,Your electricity service will stop unless you verify through this link,Utility Impersonation; Threat & Urgency Scams; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0
+369,Your account has won a cash prize share your personal information,Lottery & Prize Scams; Identity Theft,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+370,Send your password to prevent your digital wallet from being closed,Credential Theft; Wallet & Transaction Fraud; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0
+371,Pay the document fee to receive your confirmed overseas job,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+372,Your debit card will be blocked share your OTP immediately,Banking Fraud; Credential Theft; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+373,Your free shopping coupon is ready pay the activation charge,Fake Shopping Scams; Gift & Giveaway Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+374,Your parcel delivery requires your confidential banking details,Delivery Scams; Identity Theft,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0
+375,Your loan is approved pay the release charge to receive funds,Loan Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+376,Your tax refund is waiting verify your card details immediately,Refund & Tax Scams; Identity Theft; Credential Theft,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+377,Your bank account has been selected for a surprise reward,Banking Fraud; Gift & Giveaway Scams,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+378,Please share your ATM PIN to complete the prize transfer,Credential Theft; Lottery & Prize Scams; Banking Fraud,0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+379,Your mobile recharge reward expires today claim it through this link,SIM & Telecom Scams; Gift & Giveaway Scams; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0
+380,Your account is locked send your password to our support agent,Credential Theft; Banking Fraud; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+381,Pay the joining fee now to secure your guaranteed employment,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+382,Your scholarship is ready to release share your bank OTP,Scholarship Scams; Credential Theft,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2719,We are the bank security desk. Read your six digit OTP to us or your account will be frozen.,Banking Fraud; Credential Theft; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+2720,"A refund is waiting. Send your full card number, expiry date and CVV in reply to this message.",Refund & Tax Scams; Identity Theft; Credential Theft,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+2721,Your UPI PIN is needed to receive this credit. Share it with our payment agent now.,UPI & Payment Fraud; Credential Theft,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2722,Move your savings to this new safe account before the bank blocks the suspicious transfer.,Banking Fraud; Wallet & Transaction Fraud; Threat & Urgency Scams,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0
+2723,Your debit card will stop working in one hour. Open this shortened link and enter your PIN.,Banking Fraud; Credential Theft; Malicious Links & QR Threats; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0
+2724,The bank has selected you for a cash reward. Pay a small release charge to collect it.,Banking Fraud; Lottery & Prize Scams; Advance Fee Scams,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2725,Your KYC has failed. Send your Aadhaar number and OTP to this personal WhatsApp number.,Credential Theft; Identity Theft,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+2726,We can reverse your failed ATM withdrawal if you tell us the card PIN and OTP.,Banking Fraud; Credential Theft,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2727,Your account is under investigation. Transfer the balance to the officer's temporary account.,Law Enforcement Impersonation; Banking Fraud; Wallet & Transaction Fraud,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0
+2728,A bank representative needs your internet banking password to complete the verification.,Banking Fraud; Credential Theft,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2729,Your loan is approved without checks. Pay the advance insurance fee to unlock the amount.,Loan Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2730,Your credit card reward expires today. Submit the CVV on this page to redeem the points.,Credit Card Reward Fraud; Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1
+2731,The tax department has issued a penalty. Pay through this link in the next 30 minutes to avoid arrest.,Refund & Tax Scams; Law Enforcement Impersonation; Threat & Urgency Scams; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,1,0,0,1,0,0,0,0
+2732,Your electricity meter will be disconnected tonight. Pay the overdue amount to this personal UPI ID.,Utility Impersonation; UPI & Payment Fraud; Threat & Urgency Scams,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0
+2733,Your mobile SIM will be permanently disabled unless you send the verification code to our agent.,SIM & Telecom Scams; Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0
+2734,Your parcel is held by customs. Pay the release fee through this unfamiliar payment page.,Delivery Scams; Advance Fee Scams; Malicious Links & QR Threats,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+2735,We could not deliver your package. Reply with your card details to arrange redelivery.,Delivery Scams; Identity Theft,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0
+2736,Your shopping refund failed. Share the OTP you receive so we can credit the money.,Fake Shopping Scams; Refund & Tax Scams; Credential Theft,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2737,Your order has won a free phone. Pay courier insurance before the gift is dispatched.,Gift & Giveaway Scams; Delivery Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+2738,Your wallet is locked. Send the recovery phrase to restore access immediately.,Wallet & Transaction Fraud; Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0
+2739,You have won a lottery you never entered. Pay the tax deposit first to receive the prize.,Lottery & Prize Scams; Advance Fee Scams,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2740,A government grant is reserved for you. Send identity documents and a processing payment now.,Government Impersonation; Identity Theft; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0
+2741,Your scholarship is approved. Pay the file activation fee to release the funds.,Scholarship Scams; Advance Fee Scams,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2742,A guaranteed work from home position is yours after you pay the onboarding fee today.,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2743,Your job application is shortlisted. Transfer the refundable interview deposit to secure the slot.,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2744,Pay the background verification charge to receive your offer letter. No payment means cancellation.,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2745,You are selected for an overseas job. Send your passport scan and visa processing fee to this agent.,Fake Job Scams; Identity Theft; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+2746,Our recruiter guarantees selection if you pay for the compulsory training kit immediately.,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2747,The company has reserved a high salary role for you. Pay the registration fee before midnight.,Fake Job Scams; Advance Fee Scams; Threat & Urgency Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+2748,Your interview result is positive. Send a deposit to confirm your appointment letter.,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2749,We can arrange a government job without an exam. Pay the confidential selection charge.,Fake Job Scams; Government Impersonation; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+2750,Your salary account is ready. Share your bank login and OTP so we can activate payroll.,Credential Theft; Banking Fraud,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2751,Your insurance claim is approved. Pay the release tax to this account to receive the settlement.,Refund & Tax Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2752,Your pension benefit is blocked. Send your ATM PIN to verify your identity.,Credential Theft; Identity Theft,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+2753,Your investment profit is guaranteed to triple today. Transfer funds now to unlock the return.,Investment Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2754,Only a few hours remain to double your money. Deposit now and invite friends for a bonus.,Investment Scams; Threat & Urgency Scams,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+2755,Your crypto wallet has an urgent security issue. Send the seed phrase to our recovery expert.,Cryptocurrency Scams; Wallet & Transaction Fraud; Credential Theft,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0
+2756,Police have issued a case against your account. Pay the fine using this link to avoid arrest.,Law Enforcement Impersonation; Threat & Urgency Scams; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,1,0,0,0,0
+2757,Your parcel delivery failed because of an unpaid fee. Enter your card details on this page.,Delivery Scams; Credential Theft; Malicious Links & QR Threats,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+2758,Your bank account will be closed unless you click this link and confirm your password.,Banking Fraud; Credential Theft; Threat & Urgency Scams; Malicious Links & QR Threats,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0
+2759,We detected an unknown transaction. Tell us the OTP so we can cancel it for you.,Banking Fraud; Credential Theft; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+2760,Your card has been blocked. Install this remote support app and give the caller access.,Banking Fraud; Remote Access & Screen Sharing Fraud,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+2761,Your online banking is at risk. Disable security alerts and follow our agent's instructions.,Banking Fraud; Credential Theft; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+2762,A courier agent needs your UPI PIN to confirm delivery of the package.,Delivery Scams; UPI & Payment Fraud; Credential Theft,0,1,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+2763,Your mobile recharge won a cash prize. Pay the claim fee to receive the reward.,SIM & Telecom Scams; Lottery & Prize Scams; Advance Fee Scams,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+2764,Your subscription refund is ready. Log in through this unofficial page to collect it.,Refund & Tax Scams; Credential Theft; Malicious Links & QR Threats,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+2765,The bank will refund your annual fee after you share your card PIN for validation.,Banking Fraud; Refund & Tax Scams; Credential Theft,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2766,Your account received an unexpected credit. Return it to this different account immediately.,Banking Fraud; Wallet & Transaction Fraud,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+2767,Your exam certificate is approved. Pay the urgent document release fee to download it.,Education Admission Scams; Advance Fee Scams; Threat & Urgency Scams,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0
+2768,Your college placement is confirmed. Pay the employer's security deposit to reserve the job.,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2769,Your travel visa is guaranteed. Send the agent your passport and advance fee today.,Advance Fee Scams; Identity Theft,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+2770,We can recover your lost money. Pay our recovery charge first and provide your banking login.,Recovery Scams; Credential Theft; Advance Fee Scams,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+2771,Your phone has been selected for a free upgrade. Pay a small activation fee through this link.,Gift & Giveaway Scams; Advance Fee Scams; Malicious Links & QR Threats,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+2772,Your electricity subsidy is waiting. Share your OTP and bank details to receive the benefit.,Credential Theft; Banking Fraud,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2773,Your account will be suspended for tax reasons. Pay this QR code immediately to prevent closure.,Threat & Urgency Scams; Malicious Links & QR Threats; Government Impersonation,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0
+2774,A parcel addressed to you is detained. Send your identity number and card details for release.,Delivery Scams; Identity Theft,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0
+2775,Your job offer expires in ten minutes. Transfer the joining amount now or lose the position.,Fake Job Scams; Advance Fee Scams; Threat & Urgency Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+2776,Your bank's fraud team is calling. Do not disconnect and reveal the code sent to your phone.,Banking Fraud; Credential Theft; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+2777,You have an unpaid traffic fine. Pay on this lookalike government website to avoid court action.,Government Impersonation; Law Enforcement Impersonation; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0
+2778,Your payment is stuck. Share your screen with our agent and approve the collect request.,UPI & Payment Fraud; Remote Access & Screen Sharing Fraud,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+2779,Your account security check requires your password and one-time code in this reply.,Credential Theft,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2780,Your bank account will be frozen tonight unless you verify your details through this link,Banking Fraud; Credential Theft; Threat & Urgency Scams; Malicious Links & QR Threats,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0
+2781,A suspicious transfer was detected share your banking OTP with our verification officer,Banking Fraud; Credential Theft,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2782,Your UPI account has been selected for a cashback reward enter your PIN to claim it,UPI & Payment Fraud; Gift & Giveaway Scams; Credential Theft,0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2783,Your debit card refund is pending provide your CVV to complete the transaction,Refund & Tax Scams; Credential Theft,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2784,Congratulations your resume is selected pay the refundable interview processing fee today,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2785,Work remotely for an international company earn a high salary after paying the joining deposit,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2786,Your appointment letter is ready transfer the recruitment fee to confirm your position,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2787,You are selected for a government vacancy without an examination pay the confirmation charge,Fake Job Scams; Government Impersonation; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+2788,Your scholarship amount is approved send your Aadhaar OTP to release the payment,Scholarship Scams; Credential Theft; Identity Theft,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+2789,Pay the scholarship registration fee immediately to receive your guaranteed student grant,Scholarship Scams; Advance Fee Scams; Threat & Urgency Scams,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+2790,Your university admission is confirmed transfer the seat blocking amount to this personal account,Education Admission Scams; Advance Fee Scams; UPI & Payment Fraud,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+2791,Claim your education benefit by submitting your bank password through this verification page,Credential Theft; Malicious Links & QR Threats,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+2792,Your electricity meter will be disconnected today pay the overdue bill using this unknown link,Utility Impersonation; Threat & Urgency Scams; Malicious Links & QR Threats,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0
+2793,Your gas connection is suspended share your payment details to restore the service immediately,Utility Impersonation; Threat & Urgency Scams,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0
+2794,Your mobile SIM will expire tonight send your OTP to avoid permanent deactivation,SIM & Telecom Scams; Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0
+2795,Pay the pending electricity verification charge to prevent legal action against your connection,Utility Impersonation; Advance Fee Scams; Threat & Urgency Scams,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0
+2796,Your parcel is held at the warehouse pay the release fee through this link immediately,Delivery Scams; Advance Fee Scams; Threat & Urgency Scams; Malicious Links & QR Threats,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,1,0,0,0,0,0,0,0
+2797,Your online shopping refund is approved enter your card details to receive the amount,Fake Shopping Scams; Refund & Tax Scams; Identity Theft,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+2798,You have won an exclusive shopping voucher pay a small activation fee to unlock it,Fake Shopping Scams; Gift & Giveaway Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2799,Your delivery failed provide your banking password to schedule another delivery,Delivery Scams; Credential Theft,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+2828,Your parcel is held at customs. Pay the release fee through this unofficial link immediately.,Delivery Scams; Advance Fee Scams; Malicious Links & QR Threats,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+2829,Your delivery will be cancelled unless you pay a redelivery charge using this payment link.,Delivery Scams; Advance Fee Scams; Threat & Urgency Scams; Malicious Links & QR Threats,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,1,0,0,0,0,0,0,0
+2830,Courier verification failed. Send your card number and CVV to release your package.,Delivery Scams; Credential Theft; Identity Theft,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0
+2831,Your parcel is waiting. Share the OTP received on your phone with our delivery agent to complete delivery.,Delivery Scams; Credential Theft,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+2832,A small delivery insurance payment is required now. Transfer the amount to this personal UPI ID.,Delivery Scams; Advance Fee Scams; UPI & Payment Fraud,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+2833,Your shipment address is blocked. Click this unknown link and enter your banking password to reactivate it.,Delivery Scams; Credential Theft; Malicious Links & QR Threats,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+2834,You have an undelivered prize parcel. Pay the processing fee today to claim your valuable gift.,Delivery Scams; Gift & Giveaway Scams; Advance Fee Scams,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+2835,Your package will be permanently returned unless you submit your UPI PIN through this verification page.,Delivery Scams; UPI & Payment Fraud; Credential Theft,0,1,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+2844,Congratulations! You are selected for a guaranteed job. Pay the registration fee to receive your offer letter.,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2845,Your interview is confirmed only after you transfer the refundable security deposit to this personal account.,Fake Job Scams; Advance Fee Scams; UPI & Payment Fraud,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2846,Earn a high salary from home without an interview. Pay the training charge to secure your position today.,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2847,Our recruiter needs your bank OTP to verify your salary account before issuing the appointment letter.,Fake Job Scams; Credential Theft,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2848,Your job application is approved. Submit your card details and CVV to activate your employee account.,Fake Job Scams; Credential Theft; Identity Theft,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+2849,A limited number of overseas jobs are available. Send the visa processing fee to this UPI number immediately.,Fake Job Scams; Advance Fee Scams,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2850,You have been shortlisted for a work from home position. Pay the document verification fee through this unknown link.,Fake Job Scams; Advance Fee Scams; Malicious Links & QR Threats,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+2851,Your guaranteed internship offer expires today. Share your banking password to complete candidate verification.,Fake Job Scams; Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+2859,Your account will be permanently suspended. Click this unknown link and enter your password immediately.,Credential Theft; Threat & Urgency Scams; Malicious Links & QR Threats,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0
+2860,Suspicious activity detected. Reply with your OTP and account PIN to prevent account closure.,Credential Theft; Banking Fraud; Threat & Urgency Scams,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+2861,Your security verification has expired. Share your recovery code with our agent to restore access.,Credential Theft; Phishing,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2862,Your account is blocked. Pay the reactivation fee through this personal payment link now.,Credential Theft; Advance Fee Scams; Threat & Urgency Scams; Malicious Links & QR Threats,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0
+2863,Unauthorized login detected. Enter your banking credentials on this unofficial page to secure your account.,Banking Fraud; Credential Theft; Malicious Links & QR Threats,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+2864,Your account will be deleted today unless you confirm your password and card details through this link.,Credential Theft; Identity Theft; Threat & Urgency Scams; Malicious Links & QR Threats,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0
+2865,We detected a security issue. Send the six digit OTP to this support number for immediate protection.,Credential Theft; Threat & Urgency Scams,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+2866,Your identity verification failed. Upload your documents and pay the urgent verification charge using this link.,Identity Theft; Advance Fee Scams; Malicious Links & QR Threats,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0
+2875,Your bank account will be frozen today. Click this unofficial link and enter your net banking password.,Banking Fraud; Credential Theft; Threat & Urgency Scams; Malicious Links & QR Threats,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0
+2876,You have received a cashback reward. Enter your ATM PIN to transfer the money into your bank account.,Banking Fraud; Credential Theft; Gift & Giveaway Scams,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2877,Your bank transaction is pending. Share your OTP and CVV with our agent to release the funds.,Banking Fraud; Credential Theft,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2878,Your debit card will be blocked unless you complete verification through this unknown payment page.,Banking Fraud; Threat & Urgency Scams; Malicious Links & QR Threats,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0
+2879,A suspicious transfer was detected. Send your UPI PIN to this number to reverse the transaction.,UPI & Payment Fraud; Credential Theft; Banking Fraud,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2880,Your account has won a special banking reward. Pay a processing fee to receive the cash prize.,Banking Fraud; Gift & Giveaway Scams; Advance Fee Scams; Lottery & Prize Scams,0,0,1,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2881,Your bank KYC has expired. Upload your card details and password using this urgent verification link.,Banking Fraud; Credential Theft; Identity Theft; Malicious Links & QR Threats,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0
+2882,Your refund cannot be processed until you provide your ATM PIN and banking OTP.,Refund & Tax Scams; Credential Theft; Banking Fraud,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

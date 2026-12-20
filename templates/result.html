@@ -1,0 +1,678 @@
+
+{% extends "base.html" %}
+
+{% block title %}Scan Result | LinkShield{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <span class="hero-tag">SCAN COMPLETED</span>
+    <h1>Security Analysis Report</h1>
+    <p>{{ scan_type_name }}</p>
+</section>
+
+<section class="result-card">
+
+    <!-- Scan Status -->
+    <div class="result-status">
+
+        {% if result.qr_is_unverified_text %}
+
+            <span>⚠️ QR Text Content Is Unverified</span>
+
+        {% elif result.risk_level in ["High", "High Risk"] %}
+
+            <span>⚠️ Potential Threat Detected</span>
+
+        {% elif result.risk_level in ["Medium", "Medium Risk"] %}
+
+            <span>🔶 Suspicious Indicators Found</span>
+
+        {% elif result.scan_type == "qr" %}
+
+            <span>📷 QR Code Successfully Analyzed</span>
+
+        {% elif result.scan_type == "shortened_url" %}
+
+            <span>🔍 Shortened URL Analysis Completed</span>
+
+        {% else %}
+
+            <span>🛡️ No Major Threat Indicators</span>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Risk Score -->
+    {% if result.qr_is_unverified_text %}
+
+        <div class="risk-circle unverified">
+            <strong>—</strong>
+            <span>NOT SCORED</span>
+        </div>
+
+        <h2 class="risk-title unverified">
+            Unverified Content
+        </h2>
+
+        <p class="result-summary">
+            This QR code contains plain text. Its safety has not been
+            verified, and a URL risk score cannot be calculated for it.
+            Do not assume that this content is safe.
+        </p>
+
+    {% else %}
+
+        <div class="risk-circle {{ result.risk_level|lower }}">
+            <strong>{{ result.risk_score }}</strong>
+            <span>OUT OF 100</span>
+        </div>
+
+        <h2 class="risk-title {{ result.risk_level|lower }}">
+            {{ result.risk_level }}
+        </h2>
+
+        <p class="result-summary">
+            {{ explanation.summary }}
+        </p>
+
+    {% endif %}
+
+
+    <!-- Risk Meter -->
+    <div class="risk-meter-section">
+
+        {% if result.qr_is_unverified_text %}
+
+            <div class="risk-meter-heading">
+                <strong>URL Risk Assessment</strong>
+                <strong>Not Applicable</strong>
+            </div>
+
+            <p>
+                <small>
+                    No numerical URL risk score was calculated because
+                    the QR code contains plain text rather than a URL.
+                </small>
+            </p>
+
+        {% else %}
+
+            <div class="risk-meter-heading">
+                <strong>Risk Score</strong>
+                <strong>{{ result.risk_score }}%</strong>
+            </div>
+
+            <div class="risk-meter">
+                <div
+                    class="risk-meter-fill {{ result.risk_level|lower }}"
+                    style="width: {{ result.risk_score }}%;">
+                </div>
+            </div>
+
+            <div class="risk-meter-labels">
+                <span>Low (0–29)</span>
+                <span>Medium (30–59)</span>
+                <span>High (60–100)</span>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- SHORTENED URL ANALYSIS -->
+    {% if result.scan_type == "shortened_url" %}
+
+        <div class="result-details">
+
+            <h3>🔍 Shortened URL Expansion Analysis</h3>
+
+            <p>
+                <strong>Original Shortened URL:</strong>
+            </p>
+
+            <div class="content-display">
+                {{ result.original_url or "Not available" }}
+            </div>
+
+            <p>
+                <strong>Expansion Status:</strong>
+                {{ result.expansion_status or "Unknown" }}
+            </p>
+
+            {% if result.destination_url %}
+
+                <p>
+                    <strong>Final Destination URL:</strong>
+                </p>
+
+                <div class="content-display">
+                    {{ result.destination_url }}
+                </div>
+
+                <p>
+                    <strong>Destination Domain:</strong>
+                    {{ result.domain or "Unknown" }}
+                </p>
+
+            {% else %}
+
+                <p>
+                    <strong>Final Destination:</strong>
+                    Could not be determined.
+                </p>
+
+            {% endif %}
+
+            {% if result.redirect_chain %}
+
+                <h3>↪️ Redirect Chain</h3>
+
+                <ol class="redirect-chain">
+
+                    {% for redirect_url in result.redirect_chain %}
+
+                        <li>
+                            <div class="content-display">
+                                {{ redirect_url }}
+                            </div>
+                        </li>
+
+                    {% endfor %}
+
+                </ol>
+
+            {% else %}
+
+                <p>
+                    No redirect information is available.
+                </p>
+
+            {% endif %}
+
+            <p>
+                <small>
+                    The shortened link was checked through controlled
+                    redirect analysis. The final destination was
+                    assessed using LinkShield's URL risk indicators.
+                    A low-risk result does not guarantee website safety.
+                </small>
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- QR CODE ANALYSIS -->
+    {% if result.scan_type == "qr" %}
+
+        <div class="result-details">
+
+            <h3>📷 QR Code Analysis</h3>
+
+            <p>
+                <strong>QR Content Type:</strong>
+                {{ result.qr_content_type or "Unknown" }}
+            </p>
+
+            <p>
+                <strong>Decoding Status:</strong>
+                {% if result.valid %}
+                    Successfully decoded
+                {% else %}
+                    Unable to decode
+                {% endif %}
+            </p>
+
+            {% if result.qr_is_unverified_text %}
+
+                <p>
+                    <strong>Verification Status:</strong>
+                    Unverified text content
+                </p>
+
+            {% else %}
+
+                <p>
+                    <strong>Verification Status:</strong>
+                    URL analyzed using rule-based indicators
+                </p>
+
+            {% endif %}
+
+            <p>
+                <small>
+                    The QR code content was analyzed without automatically
+                    opening or visiting any decoded website.
+                </small>
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Machine Learning Analysis -->
+    {% if result.scan_type == "message" %}
+
+        <div class="result-details">
+
+            <h3>🤖 Machine Learning Analysis</h3>
+
+            {% if result.ml_status == "available" %}
+
+                <p>
+                    <strong>ML Prediction:</strong>
+                    {{ result.ml_prediction }}
+                </p>
+
+                <p>
+                    <strong>Scam Probability:</strong>
+                    {{ result.ml_scam_probability }}%
+                </p>
+
+                <p>
+                    <strong>Legitimate Probability:</strong>
+                    {{ result.ml_legitimate_probability }}%
+                </p>
+
+                <div class="risk-meter-section">
+
+                    <div class="risk-meter-heading">
+                        <strong>ML Scam Probability</strong>
+                        <strong>{{ result.ml_scam_probability }}%</strong>
+                    </div>
+
+                    <div class="risk-meter">
+                        <div
+                            class="risk-meter-fill
+                            {% if result.ml_prediction == 'Scam' %}
+                                high
+                            {% else %}
+                                low
+                            {% endif %}"
+                            style="width: {{ result.ml_scam_probability }}%;">
+                        </div>
+                    </div>
+
+                </div>
+
+                <p>
+                    <small>
+                        This is an experimental ML prediction based on
+                        the currently trained dataset. It is shown
+                        separately from the rule-based risk score.
+                    </small>
+                </p>
+
+            {% else %}
+
+                <p>
+                    ML prediction is currently unavailable.
+                    The rule-based detection result is displayed instead.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Scanned Content -->
+    <div class="result-details">
+
+        <h3>
+            {% if result.scan_type == "qr" %}
+                📋 Decoded QR Content
+            {% elif result.scan_type == "shortened_url" %}
+                📋 Submitted Shortened URL
+            {% else %}
+                📋 Scanned Content
+            {% endif %}
+        </h3>
+
+        <div class="content-display">
+
+            {% if result.scan_type == "qr" %}
+
+                {{ result.decoded_content or "No QR content was decoded." }}
+
+            {% elif result.scan_type == "shortened_url" %}
+
+                {{ result.original_url or "No URL submitted." }}
+
+            {% elif result.scan_type == "url" or result.scan_type == "phishing" %}
+
+                {{ result.url or request.form.get('content', '') }}
+
+            {% else %}
+
+                {{ request.form.get('content', '') }}
+
+            {% endif %}
+
+        </div>
+
+        {% if result.domain and result.scan_type != "shortened_url" %}
+            <p>
+                <strong>Domain:</strong>
+                {{ result.domain }}
+            </p>
+        {% endif %}
+
+    </div>
+
+
+    <!-- Detection Findings -->
+    <div class="detection-reasons">
+
+        <h3>🔍 Detection Findings</h3>
+
+        {% if explanation.details %}
+            <ul>
+                {% for reason in explanation.details %}
+                    <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No additional warning signs found.</p>
+        {% endif %}
+
+    </div>
+
+<!-- DOMAIN INTELLIGENCE -->
+{% if result.scan_type == "url" and result.domain_intelligence %}
+
+<style>
+.domain-intelligence-section {
+    margin: 25px 0;
+    padding: 24px;
+    border: 1px solid var(--border-color, #334155);
+    border-radius: 14px;
+}
+
+.domain-intelligence-section h2 {
+    margin-bottom: 8px;
+}
+
+.domain-intelligence-subtitle {
+    margin-bottom: 20px;
+    opacity: 0.75;
+    font-size: 14px;
+}
+
+.domain-intelligence-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.domain-intelligence-card {
+    padding: 17px;
+    border: 1px solid var(--border-color, #334155);
+    border-radius: 10px;
+    min-width: 0;
+}
+
+.domain-intelligence-card h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.domain-intelligence-card p {
+    margin: 7px 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.domain-intelligence-status {
+    font-weight: 600;
+}
+
+.domain-intelligence-list {
+    padding-left: 20px;
+    margin-top: 8px;
+}
+
+.domain-intelligence-list li {
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.domain-intelligence-disclaimer {
+    margin-top: 18px;
+    font-size: 12px;
+    opacity: 0.75;
+}
+</style>
+
+<section class="domain-intelligence-section">
+
+    <h2>Domain Intelligence</h2>
+
+    <p class="domain-intelligence-subtitle">
+        Technical information collected about the submitted domain.
+    </p>
+
+    {% set intelligence = result.domain_intelligence %}
+    {% set dns = intelligence.get("dns", {}) %}
+    {% set ssl = intelligence.get("ssl", {}) %}
+    {% set rdap = intelligence.get("rdap", {}) %}
+
+    <div class="domain-intelligence-grid">
+
+        <!-- DNS INFORMATION -->
+        <div class="domain-intelligence-card">
+
+            <h3>DNS Analysis</h3>
+
+            <p>
+                Status:
+                <span class="domain-intelligence-status">
+                    {% if dns.get("resolved") %}
+                        Resolved
+                    {% else %}
+                        Not Resolved
+                    {% endif %}
+                </span>
+            </p>
+
+            <p><strong>IP Addresses:</strong></p>
+
+            {% if dns.get("ips") %}
+                <ul class="domain-intelligence-list">
+                    {% for ip in dns.get("ips", []) %}
+                        <li>{{ ip }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No IP addresses available.</p>
+            {% endif %}
+
+            {% if dns.get("error") %}
+                <p>Error: {{ dns.get("error") }}</p>
+            {% endif %}
+
+        </div>
+
+        <!-- SSL INFORMATION -->
+        <div class="domain-intelligence-card">
+
+            <h3>SSL Certificate</h3>
+
+            <p>
+                Availability:
+                <strong>
+                    {{ "Available" if ssl.get("available") else "Unavailable" }}
+                </strong>
+            </p>
+
+            <p>
+                Certificate:
+                <strong>
+                    {% if ssl.get("valid") %}
+                        Valid
+                    {% elif ssl.get("available") %}
+                        Invalid
+                    {% else %}
+                        Not Verified
+                    {% endif %}
+                </strong>
+            </p>
+
+            <p>
+                <strong>Issuer:</strong>
+                {{ ssl.get("issuer") or "Not available" }}
+            </p>
+
+            <p>
+                <strong>Expiry Date:</strong>
+                {{ ssl.get("expires_at") or "Not available" }}
+            </p>
+
+            <p>
+                <strong>Days Remaining:</strong>
+                {{ ssl.get("days_remaining") if ssl.get("days_remaining") is not none else "Not available" }}
+            </p>
+
+            {% if ssl.get("error") %}
+                <p>Error: {{ ssl.get("error") }}</p>
+            {% endif %}
+
+        </div>
+
+        <!-- DOMAIN REGISTRATION -->
+        <div class="domain-intelligence-card">
+
+            <h3>Domain Registration</h3>
+
+            <p>
+                RDAP Status:
+                <strong>
+                    {{ "Available" if rdap.get("available") else "Unavailable" }}
+                </strong>
+            </p>
+
+            <p>
+                Registration:
+                <strong>
+                    {% if rdap.get("registered") %}
+                        Found
+                    {% else %}
+                        Not Found
+                    {% endif %}
+                </strong>
+            </p>
+
+            <p>
+                <strong>Registration Date:</strong>
+                {{ rdap.get("registration_date") or "Not available" }}
+            </p>
+
+            <p>
+                <strong>Domain Age:</strong>
+                {% if rdap.get("domain_age_days") is not none %}
+                    {{ rdap.get("domain_age_days") }} days
+                {% else %}
+                    Not available
+                {% endif %}
+            </p>
+
+            {% if rdap.get("rdap_server") %}
+                <p>
+                    <strong>RDAP Server:</strong>
+                    {{ rdap.get("rdap_server") }}
+                </p>
+            {% endif %}
+
+            {% if rdap.get("error") %}
+                <p>Error: {{ rdap.get("error") }}</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- ADDITIONAL INDICATORS -->
+    {% if intelligence.get("indicators") %}
+
+        <div class="domain-intelligence-card" style="margin-top: 16px;">
+            <h3>Additional Indicators</h3>
+
+            <ul class="domain-intelligence-list">
+                {% for indicator in intelligence.get("indicators", []) %}
+                    <li>{{ indicator }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    {% endif %}
+
+    <!-- ANALYSIS ERRORS -->
+    {% if intelligence.get("errors") %}
+
+        <div class="domain-intelligence-card" style="margin-top: 16px;">
+            <h3>Analysis Notes</h3>
+
+            <ul class="domain-intelligence-list">
+                {% for error in intelligence.get("errors", []) %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    {% endif %}
+
+    <p class="domain-intelligence-disclaimer">
+        Domain Intelligence provides technical observations only.
+        DNS resolution, SSL validity and registration information do not
+        independently establish whether a website is safe.
+    </p>
+
+</section>
+
+{% endif %}
+
+
+
+    <!-- Safety Recommendation -->
+    <div class="recommendation">
+
+        <h3>🛡️ Safety Recommendation</h3>
+
+        <p>{{ result.recommendation }}</p>
+
+    </div>
+
+
+    <!-- Action Buttons -->
+    <div class="result-actions">
+
+        <a
+            href="{{ url_for('download_report', scan_id=scan_id) }}"
+            class="primary-button">
+            📄 Download PDF Report
+        </a>
+
+        <a
+            href="{{ url_for('home') }}"
+            class="secondary-button">
+            Scan Another
+        </a>
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="secondary-button">
+            View Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

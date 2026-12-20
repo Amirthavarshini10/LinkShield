@@ -1,0 +1,49 @@
+{
+    "project": "LinkShield",
+    "experiment": "Group-aware binary classification",
+    "candidate_model": "model_group_aware_candidate.json",
+    "test_split": {
+        "samples": 432,
+        "scam": 54,
+        "legitimate": 378
+    },
+    "group_integrity": {
+        "total_groups": 1982,
+        "cross_split_groups": 0,
+        "similarity_comparisons": 3260967,
+        "similarity_links": 898
+    },
+    "decision_threshold": 0.5,
+    "metrics": {
+        "accuracy": 1.0,
+        "scam_precision": 1.0,
+        "scam_recall": 1.0,
+        "scam_f1_score": 1.0,
+        "legitimate_precision": 1.0,
+        "legitimate_recall": 1.0,
+        "legitimate_f1_score": 1.0,
+        "macro_f1_score": 1.0,
+        "confusion_matrix": {
+            "labels": [
+                "legitimate",
+                "scam"
+            ],
+            "actual_legitimate": {
+                "predicted_legitimate": 378,
+                "predicted_scam": 0
+            },
+            "actual_scam": {
+                "predicted_legitimate": 0,
+                "predicted_scam": 54
+            }
+        }
+    },
+    "confidence": {
+        "mean": 0.6247368247469547,
+        "minimum": 0.5027563360415026,
+        "maximum": 0.7242326255563416,
+        "below_60_percent": 108
+    },
+    "test_used_for_training": false,
+    "test_used_for_model_selection": false
+}

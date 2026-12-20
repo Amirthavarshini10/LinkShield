@@ -1,0 +1,1246 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("linkshield-theme") || "system";
+            const systemDark = window.matchMedia(
+                "(prefers-color-scheme: dark)"
+            ).matches;
+
+            const theme = savedTheme === "system"
+                ? (systemDark ? "dark" : "light")
+                : savedTheme;
+
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <title>LinkShield | Scan History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        .history-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .history-heading h1 {
+            font-size: 28px;
+            margin-bottom: 9px;
+        }
+
+        .history-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .history-heading .primary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            min-width: 140px;
+            padding: 14px 24px;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        .history-heading-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .history-heading-actions form {
+            margin: 0;
+        }
+
+        .clear-history-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 140px;
+            padding: 14px 20px;
+            border: 1px solid rgba(255, 100, 124, .35);
+            border-radius: 9px;
+            background: rgba(255, 100, 124, .12);
+            color: #ff647c;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .clear-history-btn:hover {
+            background: #ff647c;
+            color: #ffffff;
+        }
+
+        .history-panel {
+            padding: 24px;
+            min-width: 0;
+        }
+
+        .history-count {
+            padding: 8px 13px;
+            border-radius: 9px;
+            background: rgba(151, 117, 255, .15);
+            color: var(--purple);
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* SEARCH AND FILTER TOOLBAR */
+
+        .history-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0 12px;
+        }
+
+        .history-search {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 220px;
+            background: #0b1425;
+            border: 1px solid #293953;
+            border-radius: 9px;
+            padding: 0 14px;
+        }
+
+        .history-search span {
+            color: #9cafff;
+            font-size: 21px;
+        }
+
+        .history-search input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #ffffff;
+            padding: 13px 0;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .history-search input::placeholder {
+            color: #8192af;
+        }
+
+        .history-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .history-filters select {
+            background: #111c30;
+            color: #ffffff;
+            border: 1px solid #293953;
+            border-radius: 8px;
+            padding: 12px;
+            outline: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .history-filters option {
+            background: #111c30;
+            color: #ffffff;
+        }
+
+        .history-result-count {
+            color: #aabbd8;
+            font-size: 13px;
+            margin: 15px 0;
+        }
+
+        .history-result-count strong {
+            color: #ffffff;
+        }
+
+        /* TABLE */
+
+        .history-table {
+            margin-top: 15px;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .history-table table {
+            width: 100%;
+            min-width: 1300px;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 16px 12px;
+            box-sizing: border-box;
+            vertical-align: middle;
+            text-align: left;
+            border-bottom: 1px solid rgba(148, 163, 184, .16);
+        }
+
+        .history-table th {
+            white-space: nowrap;
+        }
+
+        .history-table th:nth-child(1),
+        .history-table td:nth-child(1) { width: 7%; }
+
+        .history-table th:nth-child(2),
+        .history-table td:nth-child(2) { width: 30%; }
+
+        .history-table th:nth-child(3),
+        .history-table td:nth-child(3) { width: 20%; }
+
+        .history-table th:nth-child(4),
+        .history-table td:nth-child(4) { width: 8%; }
+
+        .history-table th:nth-child(5),
+        .history-table td:nth-child(5) { width: 10%; }
+
+        .history-table th:nth-child(6),
+        .history-table td:nth-child(6) { width: 15%; }
+
+        .history-table th:nth-child(7),
+        .history-table td:nth-child(7) { width: 10%; }
+
+        .scan-content {
+            overflow-wrap: break-word;
+            word-break: normal;
+            line-height: 1.6;
+        }
+
+        .history-table td:nth-child(3) {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-table td:nth-child(6) {
+            white-space: nowrap;
+            font-size: 12px;
+        }
+
+        /* ACTION BUTTONS */
+
+        .history-actions {
+            white-space: nowrap;
+        }
+
+        .history-actions-inner {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .history-actions form {
+            margin: 0;
+        }
+
+        .history-view-btn {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 6px;
+            background: rgba(33, 197, 229, .12);
+            color: #21c5e5;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .history-view-btn:hover {
+            background: rgba(33, 197, 229, .22);
+        }
+
+        .history-delete-btn {
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 100, 124, .25);
+            border-radius: 6px;
+            background: rgba(255, 100, 124, .12);
+            color: #ff647c;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .history-delete-btn:hover {
+            background: #ff647c;
+            color: white;
+        }
+
+        /* PAGINATION */
+
+        .history-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(148, 163, 184, .16);
+        }
+
+        .pagination-info {
+            color: #aabbd8;
+            font-size: 12px;
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .pagination-btn {
+            min-width: 36px;
+            padding: 9px 12px;
+            border: 1px solid #293953;
+            border-radius: 7px;
+            background: #111c30;
+            color: #dbe6fa;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .pagination-btn:hover:not(:disabled),
+        .pagination-btn.active {
+            background: rgba(139, 92, 246, .2);
+            border-color: #8b5cf6;
+            color: #ffffff;
+        }
+
+        .pagination-btn:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        .history-pagination[hidden],
+        .history-row[hidden],
+        .no-filter-results[hidden] {
+            display: none !important;
+        }
+
+        /* EMPTY STATES */
+
+        .empty-history,
+        .no-filter-results {
+            text-align: center;
+            padding: 55px 20px;
+            color: var(--muted);
+        }
+
+        .empty-history .empty-icon,
+        .no-filter-results .empty-icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 20px;
+            border-radius: 9px;
+            background: linear-gradient(100deg, #8b5cf6, #31c8d8);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* FLASH MESSAGES */
+
+        .flash-container {
+            margin: 15px 0;
+        }
+
+        .flash-message {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .flash-message.success {
+            color: #36d69b;
+            background: rgba(54, 214, 155, .12);
+            border: 1px solid rgba(54, 214, 155, .25);
+        }
+
+        .flash-message.error {
+            color: #ff647c;
+            background: rgba(255, 100, 124, .12);
+            border: 1px solid rgba(255, 100, 124, .25);
+        }
+
+        @media(max-width: 850px) {
+            .history-toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .history-filters {
+                width: 100%;
+            }
+
+            .history-filters select {
+                flex: 1;
+                min-width: 0;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .history-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .history-heading-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .history-panel {
+                padding: 15px;
+            }
+
+            .history-heading h1 {
+                font-size: 24px;
+            }
+
+            .history-table table {
+                min-width: 1300px;
+            }
+
+            .history-pagination {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">L</div>
+
+            <div>
+                <h2>LinkShield</h2>
+                <span>SECURITY PLATFORM</span>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <p class="nav-heading">GENERAL</p>
+
+            <a href="/" class="nav-link">
+                &#8962; <span>Home</span>
+            </a>
+
+            <a href="/dashboard" class="nav-link">
+                &#9672; <span>Dashboard</span>
+            </a>
+
+            <a href="/" class="nav-link">
+                &#128269; <span>New Scan</span>
+            </a>
+
+            <a href="/history" class="nav-link active">
+                &#9719; <span>Scan History</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <p class="nav-heading">DETECTION TOOLS</p>
+
+            <a href="/" class="nav-link">
+                &#9678; <span>URL Scanner</span>
+            </a>
+
+            <a href="/" class="nav-link">
+                &#9993; <span>Message Scanner</span>
+            </a>
+
+            <a href="/" class="nav-link">
+                &#9635; <span>Job Scam Detector</span>
+            </a>
+
+            <a href="/" class="nav-link">
+                &#9672; <span>Shopping Scam Detector</span>
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="security-card">
+                <div class="security-icon">&#10022;</div>
+
+                <h4>Stay Protected</h4>
+
+                <p>
+                    Think before you click.
+                    Let LinkShield check suspicious content.
+                </p>
+            </div>
+
+            <p class="sidebar-version">LINKSHIELD v1.0</p>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                Workspace <span>/</span> Scan History
+            </div>
+
+            <div class="topbar-right">
+
+                <button type="button" id="themeToggle"
+                        class="theme-toggle"
+                        aria-label="Toggle theme"
+                        title="Toggle dark and light mode">
+
+                    <span id="themeIcon">&#9728;</span>
+                    <span id="themeText">Light Mode</span>
+
+                </button>
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    System Active
+                </div>
+
+                <div class="profile-avatar">LS</div>
+
+            </div>
+
+        </header>
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+
+                <div class="flash-container">
+
+                    {% for category, message in messages %}
+
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+        {% endwith %}
+
+        <!-- PAGE HEADING -->
+
+        <section class="history-heading">
+
+            <div>
+
+                <p style="color:var(--purple);font-weight:700;letter-spacing:2px;">
+                    SECURITY RECORDS
+                </p>
+
+                <h1>Scan History</h1>
+
+                <p>
+                    Review previously analyzed content and its security risk reports.
+                </p>
+
+            </div>
+
+            <div class="history-heading-actions">
+
+                {% if records %}
+                <form
+                    method="POST"
+                    action="{{ url_for('clear_history') }}"
+                    onsubmit="return confirm('WARNING: This will permanently delete ALL scan history records. This action cannot be undone. Do you want to continue?');">
+
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}">
+
+                    <button type="submit" class="clear-history-btn">
+                        Clear History
+                    </button>
+
+                </form>
+                {% endif %}
+
+                <a href="/" class="primary-btn">+ New Scan</a>
+
+            </div>
+
+        </section>
+
+        <!-- HISTORY PANEL -->
+
+        <section class="panel history-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h3>Recent Scan Activity</h3>
+
+                    <p class="panel-subtitle">
+                        Search, filter and manage your security scans
+                    </p>
+
+                </div>
+
+                <span class="history-count">
+                    {{ records|length }} SCANS
+                </span>
+
+            </div>
+
+            {% if records %}
+
+            <!-- SEARCH AND FILTERS -->
+
+            <div class="history-toolbar">
+
+                <div class="history-search">
+
+                    <span>&#128269;</span>
+
+                    <input
+                        type="search"
+                        id="historySearch"
+                        placeholder="Search message, URL or domain..."
+                        autocomplete="off"
+                        aria-label="Search scan history">
+
+                </div>
+
+                <div class="history-filters">
+
+                    <select id="riskFilter" aria-label="Filter by risk level">
+
+                        <option value="all">All Risk Levels</option>
+                        <option value="high">High Risk</option>
+                        <option value="medium">Medium Risk</option>
+                        <option value="low">Low Risk</option>
+                        <option value="unverified">Unverified Content</option>
+
+                    </select>
+
+                    <select id="sortFilter" aria-label="Sort scan history">
+
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- RESULT COUNT -->
+
+            <p class="history-result-count" aria-live="polite">
+
+                Showing
+                <strong id="visibleCount">{{ records|length }}</strong>
+
+                of
+
+                <strong id="totalCount">{{ records|length }}</strong>
+
+                scans
+
+            </p>
+
+            <!-- HISTORY TABLE -->
+
+            <div class="table-wrap history-table">
+
+                <table id="historyTable">
+
+                    <thead>
+
+                        <tr>
+                            <th>SCAN ID</th>
+                            <th>CONTENT / URL</th>
+                            <th>DOMAIN</th>
+                            <th>RISK SCORE</th>
+                            <th>RISK LEVEL</th>
+                            <th>SCANNED AT</th>
+                            <th>ACTION</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historyTableBody">
+
+                        {% for record in records %}
+
+                        {% set risk = record['risk_level']|lower %}
+
+                        <tr
+                            class="history-row"
+                            data-search="{{ (record['input_value'] ~ ' ' ~ (record['domain'] or '') ~ ' ' ~ record['scan_type'])|lower|e }}"
+                            data-risk="{% if 'unverified' in risk %}unverified{% elif 'high' in risk %}high{% elif 'medium' in risk %}medium{% else %}low{% endif %}"
+                            data-date="{{ record['scanned_at']|e }}"
+                            data-id="{{ record['id'] }}">
+
+                            <td>
+                                #{{ record['id'] }}
+                            </td>
+
+                            <td class="scan-content">
+                                {{ record['input_value'] }}
+                            </td>
+
+                            <td title="{{ record['domain'] or record['scan_type'] }}">
+                                {{ record['domain'] or record['scan_type'] }}
+                            </td>
+
+                            <td>
+                                <strong>
+                                    {{ record['risk_score'] }}/100
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                {% if 'unverified' in risk %}
+
+                                    <span class="risk-badge badge-medium">
+                                        Unverified Content
+                                    </span>
+
+                                {% elif 'high' in risk %}
+
+                                    <span class="risk-badge badge-high">
+                                        High Risk
+                                    </span>
+
+                                {% elif 'medium' in risk %}
+
+                                    <span class="risk-badge badge-medium">
+                                        Medium Risk
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="risk-badge badge-low">
+                                        Low Risk
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ record['scanned_at'] }}
+                            </td>
+
+                            <td class="history-actions">
+
+                                <div class="history-actions-inner">
+
+                                    <a
+                                        href="{{ url_for('scan_details', scan_id=record['id']) }}"
+                                        class="history-view-btn">
+                                        View
+                                    </a>
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('delete_individual_scan', scan_id=record['id']) }}"
+                                        onsubmit="return confirm('Are you sure you want to delete scan #{{ record['id'] }}? This action cannot be undone.');">
+
+                                        <input
+                                            type="hidden"
+                                            name="csrf_token"
+                                            value="{{ csrf_token() }}">
+
+                                        <button
+                                            type="submit"
+                                            class="history-delete-btn">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- PAGINATION -->
+
+            <div class="history-pagination" id="historyPagination">
+
+                <span
+                    class="pagination-info"
+                    id="paginationInfo"
+                    aria-live="polite">
+                    Showing 0&#8211;0 of 0 scans
+                </span>
+
+                <div class="pagination-controls">
+
+                    <button
+                        type="button"
+                        class="pagination-btn"
+                        id="previousPage">
+                        Previous
+                    </button>
+
+                    <span
+                        id="pageNumbers"
+                        class="pagination-controls">
+                    </span>
+
+                    <button
+                        type="button"
+                        class="pagination-btn"
+                        id="nextPage">
+                        Next
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- NO MATCHING RESULTS -->
+
+            <div class="no-filter-results" id="noHistoryResults" hidden>
+
+                <div class="empty-icon">&#128269;</div>
+
+                <h3>No Matching Scans Found</h3>
+
+                <p>
+                    Try another search term or change your filters.
+                </p>
+
+            </div>
+
+            {% else %}
+
+            <!-- EMPTY HISTORY -->
+
+            <div class="empty-history">
+
+                <div class="empty-icon">&#9719;</div>
+
+                <h3>No Scan History Yet</h3>
+
+                <p style="margin-top:10px;">
+                    Your completed security scans will appear here.
+                </p>
+
+                <a href="/" class="back-btn">
+                    Start Your First Scan
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+            &#169; 2026 LinkShield Security Platform |
+            Intelligent Digital Threat Detection
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- SEARCH, FILTER, SORT AND PAGINATION JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("historySearch");
+    const riskFilter = document.getElementById("riskFilter");
+    const sortFilter = document.getElementById("sortFilter");
+
+    const tableBody = document.getElementById("historyTableBody");
+    const visibleCount = document.getElementById("visibleCount");
+    const noResults = document.getElementById("noHistoryResults");
+
+    const pagination = document.getElementById("historyPagination");
+    const paginationInfo = document.getElementById("paginationInfo");
+    const pageNumbers = document.getElementById("pageNumbers");
+
+    const previousButton = document.getElementById("previousPage");
+    const nextButton = document.getElementById("nextPage");
+
+    if (
+        !searchInput ||
+        !riskFilter ||
+        !sortFilter ||
+        !tableBody
+    ) {
+        return;
+    }
+
+    // GET ALL SCAN ROWS
+
+    const rows = Array.from(
+        tableBody.querySelectorAll(".history-row")
+    );
+
+    // NUMBER OF RECORDS PER PAGE
+
+    const rowsPerPage = 10;
+
+    let currentPage = 1;
+    let matchingRows = [];
+
+    // GENERATE PAGE NUMBERS
+
+    function renderPageNumbers(totalPages) {
+
+        pageNumbers.innerHTML = "";
+
+        let firstPage = Math.max(1, currentPage - 2);
+
+        let lastPage = Math.min(
+            totalPages,
+            firstPage + 4
+        );
+
+        firstPage = Math.max(
+            1,
+            lastPage - 4
+        );
+
+        for (
+            let page = firstPage;
+            page <= lastPage;
+            page++
+        ) {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "pagination-btn";
+            button.textContent = page;
+
+            button.setAttribute(
+                "aria-label",
+                "Go to page " + page
+            );
+
+            if (page === currentPage) {
+
+                button.classList.add("active");
+
+                button.setAttribute(
+                    "aria-current",
+                    "page"
+                );
+
+            }
+
+            button.addEventListener("click", function () {
+
+                currentPage = page;
+
+                updateHistory();
+
+            });
+
+            pageNumbers.appendChild(button);
+
+        }
+
+    }
+
+    // MAIN HISTORY UPDATE FUNCTION
+
+    function updateHistory(resetPage = false) {
+
+        if (resetPage) {
+            currentPage = 1;
+        }
+
+        const searchValue = searchInput.value
+            .trim()
+            .toLowerCase();
+
+        const selectedRisk = riskFilter.value;
+        const selectedSort = sortFilter.value;
+
+        // FILTER SCANS
+
+        matchingRows = rows.filter(function (row) {
+
+            const searchableText =
+                row.dataset.search || "";
+
+            const risk =
+                row.dataset.risk || "";
+
+            const matchesSearch =
+                searchableText.includes(searchValue);
+
+            const matchesRisk =
+                selectedRisk === "all" ||
+                risk === selectedRisk;
+
+            return matchesSearch && matchesRisk;
+
+        });
+
+        // SORT SCANS
+
+        matchingRows.sort(function (a, b) {
+
+            const dateA =
+                Date.parse(a.dataset.date) || 0;
+
+            const dateB =
+                Date.parse(b.dataset.date) || 0;
+
+            const idA =
+                Number(a.dataset.id);
+
+            const idB =
+                Number(b.dataset.id);
+
+            const comparison =
+                dateA === dateB
+                    ? idA - idB
+                    : dateA - dateB;
+
+            return selectedSort === "newest"
+                ? -comparison
+                : comparison;
+
+        });
+
+        // UPDATE RESULT COUNT
+
+        visibleCount.textContent =
+            matchingRows.length;
+
+        // CALCULATE TOTAL PAGES
+
+        const totalPages = Math.max(
+            1,
+            Math.ceil(
+                matchingRows.length / rowsPerPage
+            )
+        );
+
+        if (currentPage > totalPages) {
+            currentPage = totalPages;
+        }
+
+        // CALCULATE CURRENT PAGE RANGE
+
+        const startIndex =
+            (currentPage - 1) * rowsPerPage;
+
+        const endIndex = Math.min(
+            startIndex + rowsPerPage,
+            matchingRows.length
+        );
+
+        // HIDE ALL ROWS
+
+        rows.forEach(function (row) {
+
+            row.hidden = true;
+
+        });
+
+        // DISPLAY ONLY CURRENT PAGE
+
+        matchingRows
+            .slice(startIndex, endIndex)
+            .forEach(function (row) {
+
+                tableBody.appendChild(row);
+
+                row.hidden = false;
+
+            });
+
+        // EMPTY RESULT MESSAGE
+
+        noResults.hidden =
+            matchingRows.length !== 0;
+
+        // SHOW PAGINATION ONLY WHEN NEEDED
+
+        pagination.hidden =
+            matchingRows.length <= rowsPerPage;
+
+        // UPDATE PAGE INFORMATION
+
+        if (matchingRows.length === 0) {
+
+            paginationInfo.textContent =
+                "Showing 0 of 0 scans";
+
+        } else {
+
+            paginationInfo.textContent =
+                "Showing " +
+                (startIndex + 1) +
+                "&#8211;" +
+                endIndex +
+                " of " +
+                matchingRows.length +
+                " scans";
+
+        }
+
+        // PREVIOUS BUTTON
+
+        previousButton.disabled =
+            currentPage === 1;
+
+        // NEXT BUTTON
+
+        nextButton.disabled =
+            currentPage === totalPages;
+
+        // UPDATE PAGE NUMBERS
+
+        renderPageNumbers(totalPages);
+
+    }
+
+    // SEARCH EVENT
+
+    searchInput.addEventListener("input", function () {
+
+        updateHistory(true);
+
+    });
+
+    // RISK FILTER EVENT
+
+    riskFilter.addEventListener("change", function () {
+
+        updateHistory(true);
+
+    });
+
+    // SORT EVENT
+
+    sortFilter.addEventListener("change", function () {
+
+        updateHistory(true);
+
+    });
+
+    // PREVIOUS PAGE
+
+    previousButton.addEventListener("click", function () {
+
+        if (currentPage > 1) {
+
+            currentPage--;
+
+            updateHistory();
+
+        }
+
+    });
+
+    // NEXT PAGE
+
+    nextButton.addEventListener("click", function () {
+
+        const totalPages = Math.ceil(
+            matchingRows.length / rowsPerPage
+        );
+
+        if (currentPage < totalPages) {
+
+            currentPage++;
+
+            updateHistory();
+
+        }
+
+    });
+
+    // INITIAL LOAD
+
+    updateHistory(true);
+
+});
+
+</script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

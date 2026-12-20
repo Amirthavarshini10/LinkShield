@@ -1,0 +1,761 @@
+
+{% extends "base.html" %}
+
+{% block title %}Scan Details | LinkShield{% endblock %}
+
+{% block content %}
+
+
+<style>
+/* Scan Details: light-theme presentation */
+html[data-theme="light"] .details-redirect-card {
+    background: #ffffff;
+    border-color: #dbe3ef;
+    box-shadow: 0 8px 24px rgba(31, 41, 55, 0.06);
+}
+
+html[data-theme="light"] .details-redirect-chain {
+    background: #f8fafc;
+    border-color: #dbe3ef;
+    color: #1e293b;
+}
+
+.details-redirect-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 10px;
+}
+
+.details-redirect-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+}
+
+.details-redirect-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e0e7ff;
+    color: #3730a3;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.details-redirect-url {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: 5px 0 8px;
+    color: inherit;
+    line-height: 1.5;
+}
+
+.details-redirect-connector {
+    margin: 2px 0 5px 9px;
+    padding-left: 0;
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1;
+}
+
+html[data-theme="light"] .details-redirect-number {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+html[data-theme="light"] .details-redirect-connector {
+    color: #64748b;
+}
+
+html[data-theme="light"] .details-risk-card,
+html[data-theme="light"] .details-information-card,
+html[data-theme="light"] .details-findings-card,
+html[data-theme="light"] .details-explanation-card,
+html[data-theme="light"] .details-recommendation-card {
+    background: #ffffff;
+    border-color: #dbe3ef;
+    box-shadow: 0 8px 24px rgba(31, 41, 55, 0.06);
+}
+
+html[data-theme="light"] .details-risk-header h2,
+html[data-theme="light"] .details-section-heading h2,
+html[data-theme="light"] .details-score-info h3,
+html[data-theme="light"] .details-score-circle strong,
+html[data-theme="light"] .details-info-item strong,
+html[data-theme="light"] .risk-guidance h3 {
+    color: #1e293b;
+}
+
+html[data-theme="light"] .details-risk-header p,
+html[data-theme="light"] .details-section-heading p,
+html[data-theme="light"] .details-score-circle span,
+html[data-theme="light"] .details-score-info p,
+html[data-theme="light"] .details-progress-heading,
+html[data-theme="light"] .details-info-item span,
+html[data-theme="light"] .details-input-section > span,
+html[data-theme="light"] .details-finding-item p,
+html[data-theme="light"] .details-no-findings p,
+html[data-theme="light"] .risk-guidance p,
+html[data-theme="light"] .details-recommendation-card > p,
+html[data-theme="light"] .details-recommendation-card li {
+    color: #475569;
+}
+
+html[data-theme="light"] .details-info-item,
+html[data-theme="light"] .details-input-display,
+html[data-theme="light"] .details-finding-item,
+html[data-theme="light"] .details-no-findings {
+    background: #f8fafc;
+    border-color: #dbe3ef;
+}
+
+html[data-theme="light"] .details-input-display {
+    color: #1e293b;
+}
+
+html[data-theme="light"] .details-no-findings {
+    color: #07865e;
+}
+
+html[data-theme="light"] .risk-guidance.high {
+    background: #fff1f2;
+}
+
+html[data-theme="light"] .risk-guidance.medium {
+    background: #fff7ed;
+}
+
+html[data-theme="light"] .risk-guidance.low {
+    background: #ecfdf5;
+}
+
+html[data-theme="light"] .details-disclaimer {
+    color: #64748b;
+}
+
+html[data-theme="light"] .details-progress-track {
+    background: #e2e8f0;
+}
+</style>
+
+
+<section class="page-heading">
+    <span class="hero-tag">SCAN RECORD #{{ record.id }}</span>
+    <h1>Scan Details</h1>
+    <p>Detailed security analysis and risk assessment.</p>
+</section>
+
+<section class="scan-details-container">
+
+    <!-- RISK OVERVIEW -->
+
+    <div class="details-risk-card">
+
+        <div class="details-risk-header">
+            <div>
+                <span class="details-label">SECURITY ASSESSMENT</span>
+                <h2>Risk Overview</h2>
+                <p>Overall risk identified during content analysis.</p>
+            </div>
+
+            <span class="risk-badge {{ record.risk_level|lower }}">
+                {{ record.risk_level }} Risk
+            </span>
+        </div>
+
+        <div class="details-score-section">
+
+            <div class="details-score-circle {{ record.risk_level|lower }}">
+                <strong>{{ record.risk_score }}</strong>
+                <span>/100</span>
+            </div>
+
+            <div class="details-score-info">
+
+                <h3>{{ record.risk_level }} Risk Detected</h3>
+
+                <p>{{ explanation.summary }}</p>
+
+                <div class="details-progress-heading">
+                    <span>Rule-Based Risk Score</span>
+                    <strong>{{ record.risk_score }}/100</strong>
+                </div>
+
+                <div class="details-progress-track">
+                    <div
+                        class="details-progress-fill {{ record.risk_level|lower }}"
+                        style="width: {{ record.risk_score|int }}%;"
+                    ></div>
+                </div>
+
+                <div class="details-score-scale">
+                    <span>0 - Low</span>
+                    <span>30 - Medium</span>
+                    <span>60 - High</span>
+                    <span>100</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MACHINE LEARNING ANALYSIS -->
+
+    {% if record.scan_type == 'message' %}
+
+    <div class="details-information-card">
+
+        <div class="details-section-heading">
+            <span class="details-section-icon">&#129302;</span>
+            <div>
+                <h2>Machine Learning Analysis</h2>
+                <p>Prediction generated by the trained ML model.</p>
+            </div>
+        </div>
+
+        {% if record.ml_status == 'available' %}
+
+        <div class="details-information-grid">
+
+            <div class="details-info-item">
+                <span>ML Prediction</span>
+                <strong>{{ record.ml_prediction }}</strong>
+            </div>
+
+            <div class="details-info-item">
+                <span>Model Status</span>
+                <strong>Available</strong>
+            </div>
+
+            <div class="details-info-item">
+                <span>Scam Probability</span>
+                <strong>{{ "%.2f"|format(record.ml_scam_probability|float) }}%</strong>
+            </div>
+
+            <div class="details-info-item">
+                <span>Legitimate Probability</span>
+                <strong>{{ "%.2f"|format(record.ml_legitimate_probability|float) }}%</strong>
+            </div>
+
+        </div>
+
+        <div class="details-input-section">
+
+            <span>ML Scam Probability</span>
+
+            <div class="details-progress-heading">
+                <span>Scam Probability</span>
+                <strong>{{ "%.2f"|format(record.ml_scam_probability|float) }}%</strong>
+            </div>
+
+            <div class="details-progress-track">
+                <div
+                    class="details-progress-fill
+                    {% if record.ml_prediction == 'Scam' %}
+                        high
+                    {% else %}
+                        low
+                    {% endif %}"
+                    style="width: {{ record.ml_scam_probability|float }}%;"
+                ></div>
+            </div>
+
+            <p>
+                The model's prediction is based on learned patterns
+                from its labelled training dataset.
+            </p>
+
+        </div>
+
+        {% elif record.ml_status == 'unavailable' %}
+
+        <div class="details-no-findings">
+            <span>!</span>
+            <p>
+                ML prediction was unavailable for this scan.
+                The rule-based result was retained.
+            </p>
+        </div>
+
+        {% else %}
+
+        <div class="details-no-findings">
+            <span>i</span>
+            <p>
+                No ML prediction was stored for this scan.
+                This may be an older scan created before ML integration.
+            </p>
+        </div>
+
+        {% endif %}
+
+        <p class="details-disclaimer">
+            ML probabilities are experimental model outputs.
+            They are not the same as the rule-based risk score
+            and do not guarantee that a message is fraudulent or safe.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+    <!-- SCAN INFORMATION -->
+
+    <div class="details-information-card">
+
+        <div class="details-section-heading">
+            <span class="details-section-icon">&#128203;</span>
+            <div>
+                <h2>Scan Information</h2>
+                <p>Basic information about the analyzed content.</p>
+            </div>
+        </div>
+
+        <div class="details-information-grid">
+
+            <div class="details-info-item">
+                <span>Scan ID</span>
+                <strong>#{{ record.id }}</strong>
+            </div>
+
+            <div class="details-info-item">
+                <span>Scan Type</span>
+                <strong>
+                    {% set categories = {
+                        'url': 'URL Scanner',
+                        'phishing': 'Phishing Detection',
+                        'job': 'Job Scam Detection',
+                        'shopping': 'Shopping Scam Detection',
+                        'message': 'Message Scam Detection',
+                        'qr': 'QR Code Threat Detection',
+                        'shortened_url': 'Shortened URL Analyzer'
+                    } %}
+                    {{ categories.get(record.scan_type|lower, record.scan_type|title) }}
+                </strong>
+            </div>
+
+            <div class="details-info-item">
+                <span>Domain</span>
+                <strong>{{ record.domain or 'N/A' }}</strong>
+            </div>
+
+            <div class="details-info-item">
+                <span>Scanned At</span>
+                <strong>{{ record.scanned_at }}</strong>
+            </div>
+
+        </div>
+
+        <div class="details-input-section">
+            <span>Analyzed Content</span>
+            <div class="details-input-display">{{ record.input_value }}</div>
+        </div>
+
+    </div>
+
+    <!-- SHORTENED URL REDIRECT DETAILS -->
+
+    {% if record.scan_type == 'shortened_url' %}
+
+    <div class="details-information-card details-redirect-card">
+
+        <div class="details-section-heading">
+            <span class="details-section-icon">&#128279;</span>
+            <div>
+                <h2>Redirect Expansion Details</h2>
+                <p>Destination and redirect information recorded during analysis.</p>
+            </div>
+        </div>
+
+        <div class="details-information-grid">
+
+            <div class="details-info-item">
+                <span>Expansion Status</span>
+                <strong>{{ record.expansion_status or 'Unknown' }}</strong>
+            </div>
+
+            <div class="details-info-item">
+                <span>Final Destination</span>
+                <strong>{{ record.destination_url or 'Not established' }}</strong>
+            </div>
+
+        </div>
+
+        <div class="details-input-section">
+            <span>Redirect Chain</span>
+
+            {% if record.redirect_chain %}
+                <div class="details-redirect-list">
+                    {% for redirect_url in record.redirect_chain %}
+                        <div class="details-redirect-step">
+                            <span class="details-redirect-number">{{ loop.index }}</span>
+                            <div class="details-redirect-url">{{ redirect_url }}</div>
+                        </div>
+
+                        {% if not loop.last %}
+                            <div class="details-redirect-connector" aria-hidden="true">
+                                &#8595;
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="details-input-display details-redirect-chain">
+                    No redirect chain was recorded for this scan.
+                </div>
+            {% endif %}
+        </div>
+
+        <p class="details-disclaimer">
+            Redirect expansion shows the destinations observed during analysis.
+            A completed expansion does not prove that the final website is safe.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+<!-- DOMAIN INTELLIGENCE -->
+
+{% if record.scan_type == 'url' and record.domain_intelligence %}
+
+{% set intelligence = record.domain_intelligence %}
+{% set dns = intelligence.get('dns', {}) %}
+{% set ssl = intelligence.get('ssl', {}) %}
+{% set rdap = intelligence.get('rdap', {}) %}
+
+<div class="details-information-card">
+
+    <div class="details-section-heading">
+        <span class="details-section-icon">&#127760;</span>
+        <div>
+            <h2>Domain Intelligence</h2>
+            <p>DNS, SSL certificate and domain registration analysis.</p>
+        </div>
+    </div>
+
+    <div class="details-information-grid">
+
+        <!-- DNS ANALYSIS -->
+
+        <div class="details-info-item">
+            <span>DNS Status</span>
+            <strong>
+                {{ 'Resolved' if dns.get('resolved') else 'Not Resolved' }}
+            </strong>
+        </div>
+
+        <div class="details-info-item">
+            <span>IP Addresses</span>
+            <strong>
+                {% if dns.get('ips') %}
+                    {{ dns.get('ips')|join(', ') }}
+                {% else %}
+                    Not available
+                {% endif %}
+            </strong>
+        </div>
+
+        <!-- SSL ANALYSIS -->
+
+        <div class="details-info-item">
+            <span>SSL Availability</span>
+            <strong>
+                {{ 'Available' if ssl.get('available') else 'Unavailable' }}
+            </strong>
+        </div>
+
+        <div class="details-info-item">
+            <span>SSL Certificate</span>
+            <strong>
+                {% if ssl.get('valid') %}
+                    Valid
+                {% elif ssl.get('available') %}
+                    Invalid
+                {% else %}
+                    Not Verified
+                {% endif %}
+            </strong>
+        </div>
+
+        <div class="details-info-item">
+            <span>Certificate Issuer</span>
+            <strong>{{ ssl.get('issuer') or 'Not available' }}</strong>
+        </div>
+
+        <div class="details-info-item">
+            <span>Certificate Expiry</span>
+            <strong>{{ ssl.get('expires_at') or 'Not available' }}</strong>
+        </div>
+
+        <div class="details-info-item">
+            <span>SSL Days Remaining</span>
+            <strong>
+                {{ ssl.get('days_remaining') if ssl.get('days_remaining') is not none else 'Not available' }}
+            </strong>
+        </div>
+
+        <!-- DOMAIN REGISTRATION -->
+
+        <div class="details-info-item">
+            <span>RDAP Status</span>
+            <strong>
+                {{ 'Available' if rdap.get('available') else 'Unavailable' }}
+            </strong>
+        </div>
+
+        <div class="details-info-item">
+            <span>Registration Status</span>
+            <strong>
+                {{ 'Found' if rdap.get('registered') else 'Not Found' }}
+            </strong>
+        </div>
+
+        <div class="details-info-item">
+            <span>Registration Date</span>
+            <strong>{{ rdap.get('registration_date') or 'Not available' }}</strong>
+        </div>
+
+        <div class="details-info-item">
+            <span>Domain Age</span>
+            <strong>
+                {% if rdap.get('domain_age_days') is not none %}
+                    {{ rdap.get('domain_age_days') }} days
+                {% else %}
+                    Not available
+                {% endif %}
+            </strong>
+        </div>
+
+        <div class="details-info-item">
+            <span>RDAP Server</span>
+            <strong>{{ rdap.get('rdap_server') or 'Not available' }}</strong>
+        </div>
+
+    </div>
+
+    <!-- ADDITIONAL INDICATORS -->
+
+    {% if intelligence.get('indicators') %}
+    <div class="details-input-section">
+        <span>Additional Indicators</span>
+
+        <div class="details-input-display">
+            <ul>
+                {% for indicator in intelligence.get('indicators', []) %}
+                    <li>{{ indicator }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ANALYSIS ERRORS -->
+
+    {% if intelligence.get('errors') %}
+    <div class="details-input-section">
+        <span>Analysis Notes</span>
+
+        <div class="details-input-display">
+            <ul>
+                {% for error in intelligence.get('errors', []) %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endif %}
+
+    <p class="details-disclaimer">
+        Domain Intelligence provides technical observations only.
+        DNS resolution, SSL validity and domain registration do not
+        independently establish whether a website is safe.
+    </p>
+
+</div>
+
+{% endif %}
+
+
+    <!-- DETECTION FINDINGS -->
+
+    <div class="details-findings-card">
+
+        <div class="details-section-heading">
+            <span class="details-section-icon">&#128269;</span>
+            <div>
+                <h2>Detection Findings</h2>
+                <p>Warning signs identified during the analysis.</p>
+            </div>
+        </div>
+
+        <div class="details-findings-list">
+
+            {% for reason in explanation.details %}
+
+            <div class="details-finding-item">
+                <span class="finding-indicator">!</span>
+                <p>{{ reason }}</p>
+            </div>
+
+            {% else %}
+
+            <div class="details-no-findings">
+                <span>&#10003;</span>
+                <p>No additional warning signs were identified.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- RISK EXPLANATION -->
+
+    <div class="details-explanation-card">
+
+        <div class="details-section-heading">
+            <span class="details-section-icon">&#128161;</span>
+            <div>
+                <h2>Risk Level Explanation</h2>
+                <p>Understand what the detected risk level means.</p>
+            </div>
+        </div>
+
+        {% if record.risk_level == 'High' %}
+
+        <div class="risk-guidance high">
+            <h3>High Risk &mdash; Exercise Extreme Caution</h3>
+            <p>
+                Multiple suspicious indicators were identified.
+                Avoid interacting with the content or sharing personal
+                and financial information unless its legitimacy is
+                independently verified.
+            </p>
+        </div>
+
+        {% elif record.risk_level == 'Medium' %}
+
+        <div class="risk-guidance medium">
+            <h3>Medium Risk &mdash; Verify Before Proceeding</h3>
+            <p>
+                Some suspicious patterns were identified.
+                Verify the source and check the information carefully
+                before taking any action.
+            </p>
+        </div>
+
+        {% elif record.risk_level == 'Low' %}
+
+        <div class="risk-guidance low">
+            <h3>Low Risk &mdash; Stay Alert</h3>
+            <p>
+                No major suspicious patterns were identified by
+                the current detection rules. However, a low score
+                does not guarantee that the content is safe.
+            </p>
+        </div>
+
+        {% else %}
+
+        <div class="risk-guidance medium">
+            <h3>Risk Level Unavailable</h3>
+            <p>The system could not determine a reliable risk level.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- RECOMMENDATION -->
+
+    <div class="details-recommendation-card">
+
+        <div class="details-section-heading">
+            <span class="details-section-icon">&#128737;</span>
+            <div>
+                <h2>Safety Recommendations</h2>
+                <p>Suggested actions based on the scan result.</p>
+            </div>
+        </div>
+
+        {% if record.recommendation %}
+
+        <p>{{ record.recommendation }}</p>
+
+        {% elif record.risk_level == 'High' %}
+
+        <ul>
+            <li>Do not proceed with suspicious transactions.</li>
+            <li>Never share OTPs, passwords or banking details.</li>
+            <li>Verify the source through official channels.</li>
+            <li>Report suspected fraudulent activity.</li>
+        </ul>
+
+        {% elif record.risk_level == 'Medium' %}
+
+        <ul>
+            <li>Verify the identity of the sender or website.</li>
+            <li>Check the information using trusted sources.</li>
+            <li>Avoid sharing sensitive information until verified.</li>
+        </ul>
+
+        {% else %}
+
+        <ul>
+            <li>Continue following safe online practices.</li>
+            <li>Verify important requests independently.</li>
+            <li>Never share passwords or OTPs with anyone.</li>
+        </ul>
+
+        {% endif %}
+
+    </div>
+
+    <!-- ACTION BUTTONS -->
+
+    <div class="details-action-buttons">
+
+        <a
+            href="{{ url_for('download_report', scan_id=record.id) }}"
+            class="primary-button"
+        >
+            Download PDF Report
+        </a>
+
+        <a
+            href="{{ url_for('history') }}"
+            class="secondary-button"
+        >
+            Back to History
+        </a>
+
+        <a
+            href="{{ url_for('home') }}"
+            class="secondary-button"
+        >
+            New Scan
+        </a>
+
+    </div>
+
+    <p class="details-disclaimer">
+        LinkShield uses rule-based detection and an experimental
+        machine learning model for message analysis.
+        Results are automated indicators and do not guarantee
+        that content is safe or fraudulent.
+    </p>
+
+</section>
+
+{% endblock %}

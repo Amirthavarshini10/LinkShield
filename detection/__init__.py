@@ -1,0 +1,2 @@
+
+# LinkShield detection package

@@ -1,0 +1,421 @@
+===========================================================================
+LINKSHIELD - DATASET QUALITY REPORT
+===========================================================================
+Generated: 2026-12-16 14:23:18
+Dataset records: 2881
+
+===========================================================================
+SCAM SIMILARITY AUDIT
+===========================================================================
+Scam records: 360
+Candidate pairs generated: 19293
+Pairs actually evaluated: 19293
+Potentially similar scam pairs: 66
+
+Top similar scam message pairs:
+
+PAIR 1
+Jaccard similarity: 1.000
+Shared words: account, confirm, deleted, password, unless
+Record 137: Your account will be deleted unless you confirm your password now
+Record 313: Your account will be deleted unless you confirm your password
+
+PAIR 2
+Jaccard similarity: 0.857
+Shared words: connection, disconnected, electricity, link, pay, through
+Record 50: Your electricity connection will be disconnected pay through this unknown link
+Record 286: Your electricity connection will be disconnected pay through this link
+
+PAIR 3
+Jaccard similarity: 0.778
+Shared words: account, bank, needs, through, unofficial, verification, website
+Record 61: Your bank account needs immediate verification through this unofficial website
+Record 329: Your bank account needs urgent verification through this unofficial website
+
+PAIR 4
+Jaccard similarity: 0.727
+Shared words: fee, held, immediately, link, parcel, pay, release, through
+Record 2795: Your parcel is held at the warehouse pay the release fee through this link immediately
+Record 2827: Your parcel is held at customs. Pay the release fee through this unofficial link immediately.
+
+PAIR 5
+Jaccard similarity: 0.714
+Shared words: atm, payment, pending, receive, send
+Record 62: Send your ATM PIN to receive the pending payment
+Record 311: Send your ATM details to receive the pending payment
+
+PAIR 6
+Jaccard similarity: 0.667
+Shared words: electricity, link, service, stop, through, unless
+Record 119: Your electricity service will stop today unless you pay through this link
+Record 367: Your electricity service will stop unless you verify through this link
+
+PAIR 7
+Jaccard similarity: 0.667
+Shared words: fee, held, parcel, pay, release, warehouse
+Record 325: Your parcel is held at the warehouse pay the release fee now
+Record 2795: Your parcel is held at the warehouse pay the release fee through this link immediately
+
+PAIR 8
+Jaccard similarity: 0.636
+Shared words: customs, fee, link, parcel, pay, release, through
+Record 113: Pay the courier customs fee through this link to release your parcel
+Record 2827: Your parcel is held at customs. Pay the release fee through this unofficial link immediately.
+
+PAIR 9
+Jaccard similarity: 0.625
+Shared words: account, bank, blocked, immediately, verify
+Record 3: Your bank account is blocked verify your details immediately
+Record 357: Your bank account will be permanently blocked unless you verify immediately
+
+PAIR 10
+Jaccard similarity: 0.625
+Shared words: fee, job, pay, registration, selection
+Record 4: Pay a registration fee to confirm your job selection
+Record 283: Pay the interview registration fee to secure your job selection
+
+PAIR 11
+Jaccard similarity: 0.625
+Shared words: account, agent, password, send, support
+Record 128: Send your account password to our support agent for immediate assistance
+Record 379: Your account is locked send your password to our support agent
+
+PAIR 12
+Jaccard similarity: 0.625
+Shared words: claim, confirmation, free, holiday, paying
+Record 214: Claim a free holiday package by paying a confirmation charge
+Record 317: Claim your free holiday by paying the confirmation amount
+
+PAIR 13
+Jaccard similarity: 0.625
+Shared words: delivery, fee, parcel, pay, urgent
+Record 270: Your parcel is waiting pay the urgent delivery fee now
+Record 353: Your parcel will be returned unless you pay the urgent delivery fee
+
+PAIR 14
+Jaccard similarity: 0.571
+Shared words: bank, password, representative, verification
+Record 48: Your bank representative needs your confidential password for verification
+Record 324: Send your password to our bank representative for verification
+
+PAIR 15
+Jaccard similarity: 0.571
+Shared words: account, claim, reward, special
+Record 296: Your account has won a special reward click here to claim it
+Record 334: Your account has been chosen for a special reward claim it now
+
+PAIR 16
+Jaccard similarity: 0.556
+Shared words: charge, delivery, parcel, pay, release
+Record 34: Your parcel is on hold pay the delivery release charge immediately
+Record 312: Your delivery is delayed pay an immediate parcel release charge
+
+PAIR 17
+Jaccard similarity: 0.556
+Shared words: bank, needs, password, representative, verification
+Record 48: Your bank representative needs your confidential password for verification
+Record 2727: A bank representative needs your internet banking password to complete the verification.
+
+PAIR 18
+Jaccard similarity: 0.556
+Shared words: account, bank, blocked, permanently, unless
+Record 105: Your bank account will be permanently blocked unless you share your OTP
+Record 357: Your bank account will be permanently blocked unless you verify immediately
+
+PAIR 19
+Jaccard similarity: 0.556
+Shared words: fee, parcel, pay, urgent, waiting
+Record 139: Your parcel is waiting pay an urgent redelivery fee using this link
+Record 270: Your parcel is waiting pay the urgent delivery fee now
+
+PAIR 20
+Jaccard similarity: 0.556
+Shared words: account, details, reward, share, won
+Record 140: Your online account has won a reward share your banking details
+Record 222: Your account has won a special reward share your personal details
+
+PAIR 21
+Jaccard similarity: 0.556
+Shared words: application, fee, job, pay, selected
+Record 142: Your job application is selected pay the background check fee now
+Record 305: Your job application is selected pay the document clearance fee
+
+PAIR 22
+Jaccard similarity: 0.556
+Shared words: bank, card, pin, provide, refund
+Record 143: Your bank refund is ready provide your card PIN to collect it
+Record 301: Your bank refund is waiting provide your debit card PIN
+
+PAIR 23
+Jaccard similarity: 0.556
+Shared words: code, share, sim, unless, verification
+Record 144: Your SIM will be blocked unless you share your identity verification code
+Record 279: Your SIM card will be disconnected unless you share your verification code
+
+PAIR 24
+Jaccard similarity: 0.556
+Shared words: amount, pending, pin, receive, upi
+Record 201: Share your UPI PIN to receive the pending scholarship amount
+Record 282: Send your UPI PIN to receive the pending cashback amount
+
+PAIR 25
+Jaccard similarity: 0.556
+Shared words: account, bank, immediately, unless, verify
+Record 265: Your bank account will be closed unless you verify your OTP immediately
+Record 357: Your bank account will be permanently blocked unless you verify immediately
+
+PAIR 26
+Jaccard similarity: 0.556
+Shared words: activation, charge, free, pay, ready
+Record 327: Your free laptop is ready pay the delivery activation charge
+Record 372: Your free shopping coupon is ready pay the activation charge
+
+PAIR 27
+Jaccard similarity: 0.545
+Shared words: fee, link, parcel, pay, release, through
+Record 113: Pay the courier customs fee through this link to release your parcel
+Record 2795: Your parcel is held at the warehouse pay the release fee through this link immediately
+
+PAIR 28
+Jaccard similarity: 0.545
+Shared words: advance, amount, approved, loan, pay, unlock
+Record 277: Pay an advance amount to unlock your approved personal loan
+Record 2728: Your loan is approved without checks. Pay the advance insurance fee to unlock the amount.
+
+PAIR 29
+Jaccard similarity: 0.545
+Shared words: cash, claim, mobile, recharge, reward, won
+Record 303: Your mobile recharge has won a cash reward claim it immediately
+Record 2762: Your mobile recharge won a cash prize. Pay the claim fee to receive the reward.
+
+PAIR 30
+Jaccard similarity: 0.538
+Shared words: customs, fee, held, parcel, pay, release, through
+Record 2733: Your parcel is held by customs. Pay the release fee through this unfamiliar payment page.
+Record 2827: Your parcel is held at customs. Pay the release fee through this unofficial link immediately.
+
+PAIR 31
+Jaccard similarity: 0.500
+Shared words: cash, fee, pay, prize, receive, reward, won
+Record 2762: Your mobile recharge won a cash prize. Pay the claim fee to receive the reward.
+Record 2879: Your account has won a special banking reward. Pay a processing fee to receive the cash prize.
+
+PAIR 32
+Jaccard similarity: 0.500
+Shared words: card, credit, cvv, points, redeem, reward
+Record 52: Your credit card reward points are expiring provide your CVV to redeem them
+Record 2729: Your credit card reward expires today. Submit the CVV on this page to redeem the points.
+
+PAIR 33
+Jaccard similarity: 0.500
+Shared words: fee, job, letter, offer, pay, receive
+Record 107: Pay the document verification fee to receive your job offer letter
+Record 2843: Congratulations! You are selected for a guaranteed job. Pay the registration fee to receive your offer letter.
+
+PAIR 34
+Jaccard similarity: 0.500
+Shared words: customs, fee, parcel, pay, release, through
+Record 113: Pay the courier customs fee through this link to release your parcel
+Record 2733: Your parcel is held by customs. Pay the release fee through this unfamiliar payment page.
+
+PAIR 35
+Jaccard similarity: 0.500
+Shared words: customs, fee, held, link, pay, through
+Record 289: Your online order is held pay the customs fee through this link
+Record 2827: Your parcel is held at customs. Pay the release fee through this unofficial link immediately.
+
+PAIR 36
+Jaccard similarity: 0.500
+Shared words: card, credit, cvv, expiring, reward
+Record 52: Your credit card reward points are expiring provide your CVV to redeem them
+Record 204: Your credit card reward is expiring enter your CVV to claim it
+
+PAIR 37
+Jaccard similarity: 0.500
+Shared words: card, credit, cvv, points, reward
+Record 52: Your credit card reward points are expiring provide your CVV to redeem them
+Record 294: Your credit card reward points will expire share your CVV
+
+PAIR 38
+Jaccard similarity: 0.500
+Shared words: fee, job, letter, pay, receive
+Record 107: Pay the document verification fee to receive your job offer letter
+Record 267: Pay the job confirmation fee to receive your appointment letter
+
+PAIR 39
+Jaccard similarity: 0.500
+Shared words: document, fee, job, pay, receive
+Record 107: Pay the document verification fee to receive your job offer letter
+Record 370: Pay the document fee to receive your confirmed overseas job
+
+PAIR 40
+Jaccard similarity: 0.500
+Shared words: account, confirm, deleted, password, unless
+Record 137: Your account will be deleted unless you confirm your password now
+Record 2863: Your account will be deleted today unless you confirm your password and card details through this link.
+
+PAIR 41
+Jaccard similarity: 0.500
+Shared words: job, offer, pay, receive, refundable
+Record 186: Pay the refundable security fee to receive your confirmed job offer
+Record 295: Pay a refundable deposit to receive your overseas job offer
+
+PAIR 42
+Jaccard similarity: 0.500
+Shared words: confirmed, fee, job, pay, receive
+Record 186: Pay the refundable security fee to receive your confirmed job offer
+Record 370: Pay the document fee to receive your confirmed overseas job
+
+PAIR 43
+Jaccard similarity: 0.500
+Shared words: documents, government, grant, identity, send
+Record 205: Send your identity documents to receive an unclaimed government grant
+Record 2739: A government grant is reserved for you. Send identity documents and a processing payment now.
+
+PAIR 44
+Jaccard similarity: 0.500
+Shared words: approved, fee, funds, pay, scholarship
+Record 212: Pay the scholarship processing fee to receive your approved funds
+Record 2740: Your scholarship is approved. Pay the file activation fee to release the funds.
+
+PAIR 45
+Jaccard similarity: 0.500
+Shared words: account, confirm, deleted, password, unless
+Record 313: Your account will be deleted unless you confirm your password
+Record 2863: Your account will be deleted today unless you confirm your password and card details through this link.
+
+PAIR 46
+Jaccard similarity: 0.500
+Shared words: claim, click, free, gift
+Record 5: Click this link immediately to claim your free gift
+Record 362: Click here to claim your free electronic gift today
+
+PAIR 47
+Jaccard similarity: 0.500
+Shared words: cash, congratulations, prize, won
+Record 26: Congratulations your mobile number has won a cash prize
+Record 200: Congratulations you have won a cash prize in an online contest
+
+PAIR 48
+Jaccard similarity: 0.500
+Shared words: account, agent, otp, share
+Record 38: Your account has suspicious activity share your OTP with our agent
+Record 307: Your account security is at risk share your OTP with our agent
+
+PAIR 49
+Jaccard similarity: 0.500
+Shared words: account, claim, selected, special
+Record 112: Your account has been selected for a special bonus claim it now
+Record 185: Your bank account has been selected for a special cash reward claim it now
+
+PAIR 50
+Jaccard similarity: 0.500
+Shared words: activate, amount, prize, transfer
+Record 117: Transfer the verification amount to activate your prize account
+Record 207: Transfer a small amount to activate your prize withdrawal
+
+===========================================================================
+SCAM CLASS DIVERSITY
+===========================================================================
+Messages: 360
+Total words: 4308
+Average message length: 11.97
+Minimum message length: 8
+Maximum message length: 19
+Unique informative words: 444
+Vocabulary diversity: 0.1633
+Average unique words per message: 7.53
+
+Top informative words:
+  pay: 101
+  account: 86
+  fee: 62
+  bank: 52
+  send: 52
+  receive: 49
+  card: 44
+  share: 43
+  link: 43
+  otp: 41
+  password: 35
+  immediately: 31
+  claim: 30
+  verification: 30
+  details: 29
+
+Top two-word phrases:
+  bank account: 18
+  share otp: 15
+  through link: 15
+  fee receive: 11
+  card details: 10
+  debit card: 9
+  processing fee: 9
+  unknown link: 9
+  click link: 8
+  pay small: 8
+  card blocked: 8
+  banking password: 8
+  pay release: 8
+  upi pin: 8
+  fee through: 8
+
+===========================================================================
+LEGITIMATE CLASS DIVERSITY
+===========================================================================
+Messages: 2521
+Total words: 23649
+Average message length: 9.38
+Minimum message length: 6
+Maximum message length: 22
+Unique informative words: 654
+Vocabulary diversity: 0.0487
+Average unique words per message: 5.33
+
+Top informative words:
+  official: 383
+  project: 301
+  available: 292
+  college: 238
+  scheduled: 237
+  application: 232
+  updated: 216
+  department: 213
+  internship: 210
+  confirmed: 185
+  shared: 182
+  company: 179
+  successfully: 178
+  payment: 172
+  account: 168
+
+Top two-word phrases:
+  attend scheduled: 129
+  check official: 116
+  available official: 101
+  official portal: 74
+  through official: 70
+  statement available: 57
+  final project: 56
+  account statement: 53
+  college announced: 51
+  official website: 49
+  receipt available: 48
+  company shared: 45
+  placement cell: 45
+  company confirmed: 44
+  payment receipt: 43
+
+===========================================================================
+AUDIT LIMITATIONS
+===========================================================================
+1. Similarity is based on token-set Jaccard similarity, not semantic understanding.
+2. Candidate limits may prevent some pairs from being evaluated.
+3. Vocabulary diversity is descriptive and does not measure real-world detection performance.
+4. Similarity does not automatically indicate duplicate records or incorrect labels.
+5. These audits do not establish the authenticity or provenance of dataset messages.
+
+DATA SAFETY
+Dataset modified: NO
+Production model modified: NO
+SQLite database modified: NO

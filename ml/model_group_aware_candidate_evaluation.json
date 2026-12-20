@@ -1,0 +1,64 @@
+{
+    "project": "LinkShield",
+    "experiment": "Group-aware binary classification",
+    "split_information": {
+        "TRAIN": {
+            "total": 2017,
+            "scam": 252,
+            "legitimate": 1765
+        },
+        "VALIDATION": {
+            "total": 432,
+            "scam": 54,
+            "legitimate": 378
+        },
+        "TEST": {
+            "total": 432,
+            "scam": 54,
+            "legitimate": 378
+        }
+    },
+    "group_information": {
+        "total_groups": 1982,
+        "similarity_comparisons": 3260967,
+        "similarity_links": 898,
+        "cross_split_groups": 0,
+        "group_integrity": "passed"
+    },
+    "model_information": {
+        "algorithm": "TF-IDF + Logistic Regression",
+        "learning_rate": 0.1,
+        "epochs": 2000,
+        "regularization": 0.01,
+        "class_weight": "balanced",
+        "decision_threshold": 0.5
+    },
+    "validation_metrics": {
+        "accuracy": 1.0,
+        "scam_precision": 1.0,
+        "scam_recall": 1.0,
+        "scam_f1_score": 1.0,
+        "legitimate_precision": 1.0,
+        "legitimate_recall": 1.0,
+        "legitimate_f1_score": 1.0,
+        "macro_f1_score": 1.0,
+        "confusion_matrix": {
+            "labels": [
+                "legitimate",
+                "scam"
+            ],
+            "actual_legitimate": {
+                "predicted_legitimate": 378,
+                "predicted_scam": 0
+            },
+            "actual_scam": {
+                "predicted_legitimate": 0,
+                "predicted_scam": 54
+            }
+        }
+    },
+    "test_evaluation": {
+        "performed": false,
+        "reason": "Test data is reserved for final evaluation after model selection."
+    }
+}
